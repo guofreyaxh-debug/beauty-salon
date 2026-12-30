@@ -3,275 +3,347 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Princess Beauty Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princess Beauty Studio 💖</title>
 <style>
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:'Trebuchet MS',sans-serif;
-  background:linear-gradient(135deg,#ffb4dc,#b8a2ff,#8de9e1);
-  min-height:100vh;
-  color:#75366d;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#ffb5df,#c6b3ff,#9af0df);
+ color:#873d80;text-align:center;min-height:100vh
 }
-header {
-  text-align:center;
-  padding:25px 12px 15px;
+header{padding:20px 10px;color:white}
+h1{font-size:clamp(27px,6vw,42px);margin:0;text-shadow:2px 3px 5px #bd64a5}
+header p{margin:8px}
+.game{
+ max-width:850px;margin:auto;padding:15px;
+ background:#ffffffdf;border-radius:28px;
+ box-shadow:0 10px 35px #a04a9238
 }
-header h1 {
-  margin:0;
-  font-size:clamp(27px,6vw,43px);
-  color:#fff;
-  text-shadow:2px 3px 5px #cf67aa;
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.stat{background:#ffe0f2;padding:10px 18px;border-radius:20px;font-weight:bold}
+.stage{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0
 }
-header p { color:white; font-weight:bold; }
-.container {
-  width:min(950px,94%);
-  margin:10px auto 35px;
-  background:#ffffffdf;
-  border-radius:28px;
-  padding:20px;
-  box-shadow:0 12px 35px #a74c9a40;
+.princess{
+ border-radius:22px;padding:10px;
+ background:linear-gradient(#d7eaff,#ffd9ef);
+ cursor:pointer;border:3px solid transparent;
+ transition:.2s
 }
-.characters {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
+.princess:nth-child(2){background:linear-gradient(#caffdf,#fff0bd)}
+.princess.selected{border-color:#f47cbd;transform:translateY(-3px)}
+.princess h3{margin:5px}
+.avatar{
+ height:260px;border-radius:16px;
+ display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden;
+ background:linear-gradient(#b6dfff,#ffe0ef)
 }
-.character {
-  min-width:0;
-  border-radius:22px;
-  overflow:hidden;
-  text-align:center;
-  padding:12px;
-  background:linear-gradient(150deg,#ffe0ed,#d9c5ff);
+.princess:nth-child(2) .avatar{
+ background:linear-gradient(#b8ffd7,#fff1b3)
 }
-.character:nth-child(2) {
-  background:linear-gradient(150deg,#d0ffe2,#fff0a8);
+.doll{
+ font-size:100px;position:relative;z-index:2;
+ transition:.3s;filter:drop-shadow(0 7px 4px #5555)
 }
-.character h2 { margin:5px; font-size:19px; }
-.avatar {
-  height:260px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  position:relative;
-  overflow:hidden;
-  border-radius:17px;
-  background:linear-gradient(#b6dfff,#ffe1ed);
+.doll:hover{transform:scale(1.1)}
+.layer{
+ position:absolute;z-index:3;pointer-events:none;
+ font-size:45px;top:30px
 }
-.character:nth-child(2) .avatar {
-  background:linear-gradient(#b7ffd7,#fff1ac);
+.layer.accessory{top:4px}
+.layer.makeup{top:105px;font-size:26px}
+.layer.dress{bottom:10px;font-size:45px}
+.layer.hair{top:20px;font-size:38px}
+.name{font-size:12px;font-weight:bold;margin:6px}
+h2{font-size:21px}
+.tabs,.options,.actions{
+ display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;margin:12px 0
 }
-.doll {
-  font-size:130px;
-  filter:drop-shadow(0 8px 5px #7774);
-  transition:.3s;
+button{
+ border:0;border-radius:30px;padding:11px 15px;
+ background:#f58dc4;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px;transition:.2s
 }
-.doll:hover { transform:scale(1.08) rotate(-4deg); }
-.style-name {
-  font-size:12px;
-  font-weight:bold;
-  margin-top:7px;
+button:hover{filter:brightness(1.08);transform:scale(1.05)}
+button.active{background:#a66ed7}
+.option{
+ width:66px;height:66px;border-radius:19px;
+ background:#fff1fa;color:#8b4b85;
+ border:2px solid #f5c5e4;font-size:29px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:1px
 }
-.controls { margin-top:22px; text-align:center; }
-.controls h2 { margin-bottom:12px; }
-.tabs {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
+.option small{font-size:9px}
+.panel{
+ background:#fff0f8;border-radius:18px;
+ padding:12px;margin-top:15px
 }
-button {
-  border:0;
-  padding:11px 16px;
-  border-radius:30px;
-  background:#ff8ec5;
-  color:white;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-  transition:.2s;
-  box-shadow:0 4px 8px #b65c8b35;
-}
-button:hover { transform:translateY(-3px); filter:brightness(1.06); }
-button.active { background:#a36bdb; }
-.options {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin:18px 0;
-}
-.option {
-  width:70px;
-  height:70px;
-  border-radius:20px;
-  border:3px solid white;
-  font-size:30px;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  box-shadow:0 3px 10px #0002;
-  transition:.2s;
-}
-.option:hover { transform:scale(1.12); border-color:#e47ac0; }
-.actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:20px; }
-#message { min-height:24px; color:#a04c98; font-weight:bold; margin-top:12px; }
-footer { text-align:center; color:white; padding:15px; font-size:13px; }
-@media(max-width:480px) {
-  .container { padding:10px; }
-  .avatar { height:190px; }
-  .doll { font-size:95px; }
-  .character { padding:7px; }
-  button { padding:10px 12px; }
+#message{min-height:25px;font-weight:bold}
+.challenge{font-size:14px;line-height:1.6}
+.primary{background:#a66ed7}
+.secondary{background:#72bfa9}
+footer{padding:20px;color:white}
+@media(max-width:480px){
+ .avatar{height:190px}
+ .doll{font-size:78px}
+ .layer{font-size:35px}
+ .layer.makeup{top:80px}
+ .option{width:58px;height:58px}
+ button{padding:10px 12px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>✨ Princess Beauty Studio ✨</h1>
-  <p>Make your princesses shine! 💖</p>
+<h1>✨ Princess Beauty Studio ✨</h1>
+<p>Make your dream princess! 💕</p>
 </header>
 
-<main class="container">
-  <div class="characters">
-    <div class="character">
-      <h2>❄️ Ice Princess</h2>
-      <div class="avatar">
-        <div class="doll" id="doll1">👸🏻</div>
-        <div class="style-name" id="name1">Snow Queen</div>
-      </div>
-    </div>
-    <div class="character">
-      <h2>🌺 Flower Princess</h2>
-      <div class="avatar">
-        <div class="doll" id="doll2">👸🏼</div>
-        <div class="style-name" id="name2">Spring Queen</div>
-      </div>
-    </div>
+<div class="game">
+ <div class="stats">
+  <div class="stat">⭐ Points: <span id="points">0</span></div>
+  <div class="stat">💖 Level: <span id="level">1</span></div>
+  <div class="stat">👑 Looks: <span id="looks">0</span></div>
+ </div>
+
+ <h2>Choose Your Princess 👸</h2>
+ <div class="stage">
+  <div class="princess selected" id="card1" onclick="switchPrincess(1)">
+   <h3>❄️ Ice Princess</h3>
+   <div class="avatar" id="avatar1">
+    <div class="doll" id="doll1">👸🏻</div>
+    <div class="layer hair" id="hair1"></div>
+    <div class="layer makeup" id="makeup1"></div>
+    <div class="layer dress" id="dress1">👗</div>
+    <div class="layer accessory" id="accessory1">👑</div>
+   </div>
+   <div class="name">Snow Queen</div>
   </div>
 
-  <section class="controls">
-    <h2>💄 Choose Your Makeover</h2>
-    <div class="tabs">
-      <button class="active" onclick="choose('makeup',this)">💄 Makeup</button>
-      <button onclick="choose('hair',this)">💇 Hair</button>
-      <button onclick="choose('dress',this)">👗 Dresses</button>
-      <button onclick="choose('accessory',this)">👑 Accessories</button>
-      <button onclick="choose('background',this)">🌈 Background</button>
-    </div>
-    <div class="options" id="options"></div>
-    <div class="actions">
-      <button onclick="switchPrincess()">🔄 Switch Princess</button>
-      <button onclick="randomStyle()">🎲 Surprise Me</button>
-      <button onclick="resetGame()">↩ Reset</button>
-    </div>
-    <p id="message">Choose a style to start your magical makeover! 💕</p>
-  </section>
-</main>
+  <div class="princess" id="card2" onclick="switchPrincess(2)">
+   <h3>🌺 Flower Princess</h3>
+   <div class="avatar" id="avatar2">
+    <div class="doll" id="doll2">👸🏼</div>
+    <div class="layer hair" id="hair2"></div>
+    <div class="layer makeup" id="makeup2"></div>
+    <div class="layer dress" id="dress2">👗</div>
+    <div class="layer accessory" id="accessory2">🌺</div>
+   </div>
+   <div class="name">Spring Queen</div>
+  </div>
+ </div>
 
-<footer>💗 Princess Beauty Studio · Made with love 💗</footer>
+ <div class="panel">
+  <h2>💄 Beauty Salon</h2>
+  <div class="tabs">
+   <button class="active" onclick="selectTab('makeup',this)">💋 Makeup</button>
+   <button onclick="selectTab('hair',this)">💇 Hair</button>
+   <button onclick="selectTab('dress',this)">👗 Dresses</button>
+   <button onclick="selectTab('accessory',this)">👑 Jewelry</button>
+   <button onclick="selectTab('background',this)">🌈 Background</button>
+  </div>
+  <div class="options" id="options"></div>
+  <p id="message">Choose an item to start your makeover! 💗</p>
+ </div>
+
+ <div class="panel">
+  <h2>🎯 Daily Beauty Challenge</h2>
+  <div class="challenge" id="challenge">
+   Create a beautiful pink princess look! 🌸
+  </div>
+  <button class="primary" onclick="newChallenge()">New Challenge 🎲</button>
+ </div>
+
+ <div class="actions">
+  <button class="primary" onclick="randomLook()">🎲 Surprise Look</button>
+  <button class="secondary" onclick="saveLook()">📸 Save Look</button>
+  <button onclick="resetLook()">↩ Reset</button>
+ </div>
+ <div class="actions">
+  <button onclick="switchPrincess(1)">❄️ Ice Princess</button>
+  <button onclick="switchPrincess(2)">🌺 Flower Princess</button>
+ </div>
+</div>
+
+<footer>💕 Princess Beauty Studio • Makeover Magic 💕</footer>
 
 <script>
-const styles = {
- makeup: [
-  ['💋','Pink Lips'],['💄','Glam Makeup'],['🌸','Blush'],['✨','Glitter'],['🦋','Fairy Makeup']
+const data={
+ makeup:[
+  ['💋','Pink Lips'],['💄','Red Lips'],['✨','Glitter'],['🌸','Blush'],['🦋','Fairy'],
+  ['💖','Heart'],['🌟','Shimmer']
  ],
- hair: [
-  ['👱🏻‍♀️','Blonde'],['👩🏻','Brown'],['👩🏼‍🦰','Ginger'],['👩🏽','Curly'],['👸🏻','Royal']
+ hair:[
+  ['👱🏻‍♀️','Blonde'],['👩🏻','Brown'],['👩🏼‍🦰','Ginger'],
+  ['👩🏽','Curly'],['🧑🏻‍🦰','Red'],['👸🏻','Royal']
  ],
- dress: [
-  ['👗','Pink Dress'],['👘','Ice Dress'],['🥻','Flower Dress'],['👚','Cute Outfit'],['💃','Party Dress']
+ dress:[
+  ['👗','Pink'],['🩵','Ice'],['🌺','Flower'],['💜','Purple'],
+  ['💃','Party'],['✨','Magic'],['👘','Kimono']
  ],
- accessory: [
-  ['👑','Crown'],['💎','Diamonds'],['🌺','Flowers'],['🎀','Ribbon'],['🦋','Butterfly']
+ accessory:[
+  ['👑','Crown'],['💎','Diamond'],['🌺','Flower'],
+  ['🎀','Ribbon'],['🦋','Butterfly'],['📿','Necklace'],['💍','Ring']
  ],
- background: [
-  ['❄️','Snow'],['🌷','Garden'],['🌈','Rainbow'],['🌌','Galaxy'],['🏰','Castle']
+ background:[
+  ['❄️','Snow'],['🌷','Garden'],['🌈','Rainbow'],
+  ['🌌','Galaxy'],['🏰','Castle'],['🌸','Pink']
  ]
 };
 
-let current = 1;
-let category = 'makeup';
+const backgrounds=[
+ 'linear-gradient(#b6dfff,#ffe0ef)',
+ 'linear-gradient(#b8ffd7,#fff1b3)',
+ 'linear-gradient(#ffc1ed,#b9baff)',
+ 'linear-gradient(#25235b,#a77aff)',
+ 'linear-gradient(#ffe2a5,#f6b2d4)',
+ 'linear-gradient(#ffbde9,#fff0f5)'
+];
 
-function renderOptions() {
- const area = document.getElementById('options');
- area.innerHTML = '';
- styles[category].forEach((item,index)=>{
-  const btn = document.createElement('button');
-  btn.className='option';
-  btn.title=item[1];
-  btn.textContent=item[0];
-  btn.onclick=()=>applyStyle(item,index);
-  area.appendChild(btn);
- });
-}
+let current=1;
+let category='makeup';
+let points=0;
+let looks=0;
+let challengeIndex=0;
 
-function choose(type,btn) {
+const state={
+ 1:{makeup:'',hair:'',dress:'👗',accessory:'👑',background:0},
+ 2:{makeup:'',hair:'',dress:'👗',accessory:'🌺',background:1}
+};
+
+function selectTab(type,button){
  category=type;
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+ button.classList.add('active');
  renderOptions();
 }
 
-function applyStyle(item,index) {
- const doll=document.getElementById('doll'+current);
- const name=document.getElementById('name'+current);
- const messages={
-  makeup:'Makeup looks fabulous! 💄',
-  hair:'What a beautiful hairstyle! 💇',
-  dress:'A perfect princess outfit! 👗',
-  accessory:'Such a pretty accessory! 👑',
-  background:'A magical new world! 🌈'
- };
- if(category==='background') {
-  doll.parentElement.style.background=[
-   'linear-gradient(#b6dfff,#fff)',
-   'linear-gradient(#c8ffdc,#fff2b8)',
-   'linear-gradient(#ffbde9,#c7c1ff)',
-   'linear-gradient(#25235b,#a77aff)',
-   'linear-gradient(#ffe2a5,#f6b2d4)'
-  ][index];
- } else if(category==='hair') {
-  doll.textContent=['👱🏻‍♀️','👩🏻','👩🏼‍🦰','👩🏽','👸🏻'][index];
- } else {
-  name.textContent=item[1]+' ✨';
- }
- document.getElementById('message').textContent=messages[category];
-}
-
-function switchPrincess() {
- current=current===1?2:1;
- document.getElementById('message').textContent=
- current===1?'❄️ Ice Princess selected!':'🌺 Flower Princess selected!';
-}
-
-function randomStyle() {
- const keys=Object.keys(styles);
- category=keys[Math.floor(Math.random()*keys.length)];
- const item=styles[category][Math.floor(Math.random()*styles[category].length)];
- const btn=[...document.querySelectorAll('.tabs button')].find(b=>b.textContent.toLowerCase().includes(category));
- if(btn) {
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
- }
- renderOptions();
- applyStyle(item,Math.floor(Math.random()*styles[category].length));
-}
-
-function resetGame() {
- current=1;
- ['1','2'].forEach(n=>{
-  document.getElementById('doll'+n).textContent=n==='1'?'👸🏻':'👸🏼';
-  document.getElementById('name'+n).textContent=n==='1'?'Snow Queen':'Spring Queen';
-  document.getElementById('doll'+n).parentElement.style.background=
-   n==='1'?'linear-gradient(#b6dfff,#ffe1ed)':'linear-gradient(#b7ffd7,#fff1ac)';
+function renderOptions(){
+ const area=document.getElementById('options');
+ area.innerHTML='';
+ data[category].forEach((item,index)=>{
+  const button=document.createElement('button');
+  button.className='option';
+  button.innerHTML=item[0]+'<small>'+item[1]+'</small>';
+  button.onclick=()=>applyItem(item,index);
+  area.appendChild(button);
  });
- document.getElementById('message').textContent='Your princesses are ready for a new makeover! 💕';
 }
+
+function applyItem(item,index){
+ const s=state[current];
+ const type=category;
+ if(type==='background'){
+  s.background=index;
+  document.getElementById('avatar'+current).style.background=backgrounds[index];
+ }else{
+  s[type]=item[0];
+  document.getElementById(type+current).textContent=item[0];
+ }
+ points+=10;
+ document.getElementById('points').textContent=points;
+ document.getElementById('level').textContent=Math.floor(points/100)+1;
+ document.getElementById('message').textContent=
+ 'Beautiful! '+item[1]+' added! +10 points 💖';
+}
+
+function switchPrincess(n){
+ current=n;
+ document.querySelectorAll('.princess').forEach(c=>c.classList.remove('selected'));
+ document.getElementById('card'+n).classList.add('selected');
+ document.getElementById('message').textContent=
+ n===1?'❄️ Snow Queen selected!':'🌺 Spring Queen selected!';
+}
+
+function randomLook(){
+ const types=Object.keys(data);
+ types.forEach(type=>{
+  const item=data[type][Math.floor(Math.random()*data[type].length)];
+  if(type==='background'){
+   state[current].background=Math.floor(Math.random()*backgrounds.length);
+   document.getElementById('avatar'+current).style.background=
+    backgrounds[state[current].background];
+  }else{
+   state[current][type]=item[0];
+   document.getElementById(type+current).textContent=item[0];
+  }
+ });
+ points+=50;
+ document.getElementById('points').textContent=points;
+ document.getElementById('level').textContent=Math.floor(points/100)+1;
+ document.getElementById('message').textContent='🎉 Magical makeover complete! +50 points!';
+}
+
+const challenges=[
+ 'Create a beautiful pink princess look! 🌸',
+ 'Give your princess a magical ice look! ❄️',
+ 'Make a flower fairy princess! 🦋',
+ 'Create a royal purple outfit! 💜',
+ 'Give your princess a sparkling look! ✨'
+];
+
+function newChallenge(){
+ challengeIndex=(challengeIndex+1)%challenges.length;
+ document.getElementById('challenge').textContent=challenges[challengeIndex];
+}
+
+function saveLook(){
+ const area=document.getElementById('avatar'+current);
+ const doll=area.querySelector('.doll');
+ const hair=area.querySelector('.hair');
+ const makeup=area.querySelector('.makeup');
+ const dress=area.querySelector('.dress');
+ const accessory=area.querySelector('.accessory');
+ const canvas=document.createElement('canvas');
+ canvas.width=600;canvas.height=700;
+ const ctx=canvas.getContext('2d');
+
+ const bg=ctx.createLinearGradient(0,0,600,700);
+ bg.addColorStop(0,current===1?'#b6dfff':'#b8ffd7');
+ bg.addColorStop(1,'#ffe0ef');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,600,700);
+
+ ctx.textAlign='center';
+ ctx.font='150px serif';
+ ctx.fillText(doll.textContent,300,340);
+ ctx.font='90px serif';
+ ctx.fillText(hair.textContent,300,170);
+ ctx.fillText(accessory.textContent,300,100);
+ ctx.font='55px serif';
+ ctx.fillText(makeup.textContent,300,410);
+ ctx.font='110px serif';
+ ctx.fillText(dress.textContent,300,570);
+ ctx.font='28px sans-serif';
+ ctx.fillStyle='#873d80';
+ ctx.fillText(current===1?'Ice Princess':'Flower Princess',300,660);
+
+ const link=document.createElement('a');
+ link.download='my-princess-look.png';
+ link.href=canvas.toDataURL('image/png');
+ link.click();
+
+ looks++;
+ document.getElementById('looks').textContent=looks;
+ document.getElementById('message').textContent='📸 Your princess look has been saved!';
+}
+
+function resetLook(){
+ const s=state[current];
+ s.makeup='';s.hair='';
+ s.dress='👗';
+ s.accessory=current===1?'👑':'🌺';
+ s.background=current-1;
+ ['makeup','hair'].forEach(t=>document.getElementById(t+current).textContent='');
+ document.getElementById('dress'+current).textContent='👗';
+ document.getElementById('accessory'+current).textContent=s.accessory;
+ document.getElementById('avatar'+current).style.background=backgrounds[s.background];
+ document.getElementById('message').textContent='Fresh new look! Start styling! 💗';
+}
+
 renderOptions();
 </script>
 </body>
