@@ -1,350 +1,176 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Princess Beauty Studio 💖</title>
+<title>Ultimate Fashion Party</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:'Trebuchet MS',sans-serif;
- background:linear-gradient(135deg,#ffb5df,#c6b3ff,#9af0df);
- color:#873d80;text-align:center;min-height:100vh
-}
-header{padding:20px 10px;color:white}
-h1{font-size:clamp(27px,6vw,42px);margin:0;text-shadow:2px 3px 5px #bd64a5}
-header p{margin:8px}
-.game{
- max-width:850px;margin:auto;padding:15px;
- background:#ffffffdf;border-radius:28px;
- box-shadow:0 10px 35px #a04a9238
-}
-.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
-.stat{background:#ffe0f2;padding:10px 18px;border-radius:20px;font-weight:bold}
-.stage{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0
-}
-.princess{
- border-radius:22px;padding:10px;
- background:linear-gradient(#d7eaff,#ffd9ef);
- cursor:pointer;border:3px solid transparent;
- transition:.2s
-}
-.princess:nth-child(2){background:linear-gradient(#caffdf,#fff0bd)}
-.princess.selected{border-color:#f47cbd;transform:translateY(-3px)}
-.princess h3{margin:5px}
-.avatar{
- height:260px;border-radius:16px;
- display:flex;align-items:center;justify-content:center;
- position:relative;overflow:hidden;
- background:linear-gradient(#b6dfff,#ffe0ef)
-}
-.princess:nth-child(2) .avatar{
- background:linear-gradient(#b8ffd7,#fff1b3)
-}
-.doll{
- font-size:100px;position:relative;z-index:2;
- transition:.3s;filter:drop-shadow(0 7px 4px #5555)
-}
-.doll:hover{transform:scale(1.1)}
-.layer{
- position:absolute;z-index:3;pointer-events:none;
- font-size:45px;top:30px
-}
-.layer.accessory{top:4px}
-.layer.makeup{top:105px;font-size:26px}
-.layer.dress{bottom:10px;font-size:45px}
-.layer.hair{top:20px;font-size:38px}
-.name{font-size:12px;font-weight:bold;margin:6px}
-h2{font-size:21px}
-.tabs,.options,.actions{
- display:flex;justify-content:center;gap:9px;
- flex-wrap:wrap;margin:12px 0
-}
-button{
- border:0;border-radius:30px;padding:11px 15px;
- background:#f58dc4;color:white;font-weight:bold;
- cursor:pointer;font-size:14px;transition:.2s
-}
-button:hover{filter:brightness(1.08);transform:scale(1.05)}
-button.active{background:#a66ed7}
-.option{
- width:66px;height:66px;border-radius:19px;
- background:#fff1fa;color:#8b4b85;
- border:2px solid #f5c5e4;font-size:29px;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:1px
-}
-.option small{font-size:9px}
-.panel{
- background:#fff0f8;border-radius:18px;
- padding:12px;margin-top:15px
-}
-#message{min-height:25px;font-weight:bold}
-.challenge{font-size:14px;line-height:1.6}
-.primary{background:#a66ed7}
-.secondary{background:#72bfa9}
-footer{padding:20px;color:white}
-@media(max-width:480px){
- .avatar{height:190px}
- .doll{font-size:78px}
- .layer{font-size:35px}
- .layer.makeup{top:80px}
- .option{width:58px;height:58px}
- button{padding:10px 12px}
-}
+body{margin:0;background:linear-gradient(135deg,#ffd4ed,#d8d5ff);font-family:Arial;text-align:center;color:#713b83}
+h1{font-size:30px}
+.card{background:white;border-radius:20px;padding:15px;margin:12px;box-shadow:0 4px 12px #a66b9940}
+.girls{display:flex;justify-content:center;gap:12px}
+.girl{background:#f8e2ff;border:3px solid white;border-radius:18px;padding:12px;width:45%;cursor:pointer}
+.face{font-size:65px}
+button{border:0;border-radius:13px;padding:12px;margin:4px;background:#ee8bc9;color:white;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.94)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.items button{background:#e8d9ff;color:#713b83}
+#gameResult{font-size:22px;font-weight:bold}
 </style>
 </head>
 <body>
-
-<header>
-<h1>✨ Princess Beauty Studio ✨</h1>
-<p>Make your dream princess! 💕</p>
-</header>
-
-<div class="game">
- <div class="stats">
-  <div class="stat">⭐ Points: <span id="points">0</span></div>
-  <div class="stat">💖 Level: <span id="level">1</span></div>
-  <div class="stat">👑 Looks: <span id="looks">0</span></div>
- </div>
-
- <h2>Choose Your Princess 👸</h2>
- <div class="stage">
-  <div class="princess selected" id="card1" onclick="switchPrincess(1)">
-   <h3>❄️ Ice Princess</h3>
-   <div class="avatar" id="avatar1">
-    <div class="doll" id="doll1">👸🏻</div>
-    <div class="layer hair" id="hair1"></div>
-    <div class="layer makeup" id="makeup1"></div>
-    <div class="layer dress" id="dress1">👗</div>
-    <div class="layer accessory" id="accessory1">👑</div>
-   </div>
-   <div class="name">Snow Queen</div>
-  </div>
-
-  <div class="princess" id="card2" onclick="switchPrincess(2)">
-   <h3>🌺 Flower Princess</h3>
-   <div class="avatar" id="avatar2">
-    <div class="doll" id="doll2">👸🏼</div>
-    <div class="layer hair" id="hair2"></div>
-    <div class="layer makeup" id="makeup2"></div>
-    <div class="layer dress" id="dress2">👗</div>
-    <div class="layer accessory" id="accessory2">🌺</div>
-   </div>
-   <div class="name">Spring Queen</div>
-  </div>
- </div>
-
- <div class="panel">
-  <h2>💄 Beauty Salon</h2>
-  <div class="tabs">
-   <button class="active" onclick="selectTab('makeup',this)">💋 Makeup</button>
-   <button onclick="selectTab('hair',this)">💇 Hair</button>
-   <button onclick="selectTab('dress',this)">👗 Dresses</button>
-   <button onclick="selectTab('accessory',this)">👑 Jewelry</button>
-   <button onclick="selectTab('background',this)">🌈 Background</button>
-  </div>
-  <div class="options" id="options"></div>
-  <p id="message">Choose an item to start your makeover! 💗</p>
- </div>
-
- <div class="panel">
-  <h2>🎯 Daily Beauty Challenge</h2>
-  <div class="challenge" id="challenge">
-   Create a beautiful pink princess look! 🌸
-  </div>
-  <button class="primary" onclick="newChallenge()">New Challenge 🎲</button>
- </div>
-
- <div class="actions">
-  <button class="primary" onclick="randomLook()">🎲 Surprise Look</button>
-  <button class="secondary" onclick="saveLook()">📸 Save Look</button>
-  <button onclick="resetLook()">↩ Reset</button>
- </div>
- <div class="actions">
-  <button onclick="switchPrincess(1)">❄️ Ice Princess</button>
-  <button onclick="switchPrincess(2)">🌺 Flower Princess</button>
- </div>
+<h1>🎀 ULTIMATE MAKEOVER 🎀</h1>
+<div class="card">
+ 💰 Coins: <span id="coins">100</span>
+ 💎 Gems: <span id="gems">5</span>
+ ⭐ Level: <span id="level">1</span>
 </div>
 
-<footer>💕 Princess Beauty Studio • Makeover Magic 💕</footer>
+<div class="card">
+<h2>👯 Choose Your Girl</h2>
+<div class="girls">
+<div class="girl" onclick="girl=0;render()">
+<div class="face" id="face0">👸🏻</div>
+❄️ ICE PRINCESS
+</div>
+<div class="girl" onclick="girl=1;render()">
+<div class="face" id="face1">👩🏻‍🦰</div>
+🌺 SUNSHINE GIRL
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>💄 Beauty Salon</h2>
+<div id="categories">
+<button onclick="category='hair';render()">💇 Hair</button>
+<button onclick="category='makeup';render()">💋 Makeup</button>
+<button onclick="category='outfit';render()">👗 Outfits</button>
+<button onclick="category='shoes';render()">👠 Shoes</button>
+<button onclick="category='jewels';render()">💎 Jewelry</button>
+<button onclick="category='pet';render()">🐱 Pets</button>
+</div>
+<div class="items" id="items"></div>
+</div>
+
+<div class="card">
+<h2>🎮 MINI GAMES</h2>
+<button onclick="wheel()">🎰 Mystery Wheel</button>
+<button onclick="speed()">⏱️ Speed Challenge</button>
+<button onclick="battle()">⚔️ Fashion Battle</button>
+<button onclick="surprise()">🎁 Mystery Box</button>
+<p id="gameResult">Let the fun begin!</p>
+</div>
+
+<div class="card">
+<h2>🏆 Fashion Score</h2>
+<h2 id="score">0</h2>
+<button onclick="judge()">👑 JUDGE MY LOOK!</button>
+<button onclick="resetGame()">🔄 RESTART</button>
+</div>
 
 <script>
-const data={
- makeup:[
-  ['💋','Pink Lips'],['💄','Red Lips'],['✨','Glitter'],['🌸','Blush'],['🦋','Fairy'],
-  ['💖','Heart'],['🌟','Shimmer']
- ],
- hair:[
-  ['👱🏻‍♀️','Blonde'],['👩🏻','Brown'],['👩🏼‍🦰','Ginger'],
-  ['👩🏽','Curly'],['🧑🏻‍🦰','Red'],['👸🏻','Royal']
- ],
- dress:[
-  ['👗','Pink'],['🩵','Ice'],['🌺','Flower'],['💜','Purple'],
-  ['💃','Party'],['✨','Magic'],['👘','Kimono']
- ],
- accessory:[
-  ['👑','Crown'],['💎','Diamond'],['🌺','Flower'],
-  ['🎀','Ribbon'],['🦋','Butterfly'],['📿','Necklace'],['💍','Ring']
- ],
- background:[
-  ['❄️','Snow'],['🌷','Garden'],['🌈','Rainbow'],
-  ['🌌','Galaxy'],['🏰','Castle'],['🌸','Pink']
- ]
+let girl=0;
+let category="hair";
+let coins=100,gems=5,level=1,score=0;
+
+const options={
+hair:["💇🏻‍♀️ Silky waves","👸🏻 Royal curls","🧚🏻 Fairy braid","👩🏻‍🦰 Flame hair","💃 Glam pony","🧖 Spa bun"],
+makeup:["🌸 Pink blush","✨ Golden glow","🦋 Blue sparkle","💖 Glitter glam","🍓 Berry beauty","🌈 Rainbow"],
+outfit:["👗 Princess dress","🩵 Ice gown","🌺 Tropical","💜 Purple glam","💚 Fairy dress","🪩 Disco queen"],
+shoes:["👠 Pink heels","👢 Star boots","🥿 Cute flats","👡 Sandals","👟 Sneakers","✨ Magic shoes"],
+jewels:["👑 Royal crown","💎 Diamond set","🎀 Pretty bow","🌻 Flower crown","🦋 Butterfly clips","📿 Pearls"],
+pet:["🐱 Kitten","🐰 Bunny","🦄 Unicorn","🐶 Puppy","🦋 Butterfly","🐼 Panda"]
 };
 
-const backgrounds=[
- 'linear-gradient(#b6dfff,#ffe0ef)',
- 'linear-gradient(#b8ffd7,#fff1b3)',
- 'linear-gradient(#ffc1ed,#b9baff)',
- 'linear-gradient(#25235b,#a77aff)',
- 'linear-gradient(#ffe2a5,#f6b2d4)',
- 'linear-gradient(#ffbde9,#fff0f5)'
-];
+let looks=[{},{}];
 
-let current=1;
-let category='makeup';
-let points=0;
-let looks=0;
-let challengeIndex=0;
-
-const state={
- 1:{makeup:'',hair:'',dress:'👗',accessory:'👑',background:0},
- 2:{makeup:'',hair:'',dress:'👗',accessory:'🌺',background:1}
-};
-
-function selectTab(type,button){
- category=type;
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- renderOptions();
+function render(){
+document.getElementById("items").innerHTML="";
+options[category].forEach((item,i)=>{
+let b=document.createElement("button");
+b.textContent=item;
+b.onclick=()=>choose(i);
+document.getElementById("items").appendChild(b);
+});
+document.getElementById("score").textContent=score;
+document.getElementById("coins").textContent=coins;
+document.getElementById("gems").textContent=gems;
+document.getElementById("level").textContent=level;
 }
 
-function renderOptions(){
- const area=document.getElementById('options');
- area.innerHTML='';
- data[category].forEach((item,index)=>{
-  const button=document.createElement('button');
-  button.className='option';
-  button.innerHTML=item[0]+'<small>'+item[1]+'</small>';
-  button.onclick=()=>applyItem(item,index);
-  area.appendChild(button);
- });
+function choose(i){
+looks[girl][category]=i;
+coins+=5;
+score+=10;
+let icon=options[category][i].split(" ")[0];
+document.getElementById("face"+girl).textContent=icon;
+document.getElementById("gameResult").textContent="WOW!!! Gorgeous choice! 💖 +10 points!";
+level=Math.max(1,Math.floor(score/100)+1);
+render();
 }
 
-function applyItem(item,index){
- const s=state[current];
- const type=category;
- if(type==='background'){
-  s.background=index;
-  document.getElementById('avatar'+current).style.background=backgrounds[index];
- }else{
-  s[type]=item[0];
-  document.getElementById(type+current).textContent=item[0];
- }
- points+=10;
- document.getElementById('points').textContent=points;
- document.getElementById('level').textContent=Math.floor(points/100)+1;
- document.getElementById('message').textContent=
- 'Beautiful! '+item[1]+' added! +10 points 💖';
+function reward(c,g){
+coins+=c;gems+=g;
+render();
 }
 
-function switchPrincess(n){
- current=n;
- document.querySelectorAll('.princess').forEach(c=>c.classList.remove('selected'));
- document.getElementById('card'+n).classList.add('selected');
- document.getElementById('message').textContent=
- n===1?'❄️ Snow Queen selected!':'🌺 Spring Queen selected!';
+function wheel(){
+let prizes=[20,30,50,100];
+let p=prizes[Math.floor(Math.random()*prizes.length)];
+reward(p,Math.random()>.5?1:0);
+document.getElementById("gameResult").textContent="🎰 YOU WON "+p+" COINS!!!";
 }
 
-function randomLook(){
- const types=Object.keys(data);
- types.forEach(type=>{
-  const item=data[type][Math.floor(Math.random()*data[type].length)];
-  if(type==='background'){
-   state[current].background=Math.floor(Math.random()*backgrounds.length);
-   document.getElementById('avatar'+current).style.background=
-    backgrounds[state[current].background];
-  }else{
-   state[current][type]=item[0];
-   document.getElementById(type+current).textContent=item[0];
-  }
- });
- points+=50;
- document.getElementById('points').textContent=points;
- document.getElementById('level').textContent=Math.floor(points/100)+1;
- document.getElementById('message').textContent='🎉 Magical makeover complete! +50 points!';
+function speed(){
+let keys=Object.keys(options);
+let k=keys[Math.floor(Math.random()*keys.length)];
+let item=options[k][Math.floor(Math.random()*6)];
+let answer=prompt("⏱️ SPEED CHALLENGE!\nFind this item:\n"+item);
+if(answer && answer.toLowerCase()===item.toLowerCase()){
+reward(40,2);
+score+=30;
+document.getElementById("gameResult").textContent="SUPER FAST! +40 coins!";
+}else{
+document.getElementById("gameResult").textContent="Oops! Try again! 💕";
+}
+render();
 }
 
-const challenges=[
- 'Create a beautiful pink princess look! 🌸',
- 'Give your princess a magical ice look! ❄️',
- 'Make a flower fairy princess! 🦋',
- 'Create a royal purple outfit! 💜',
- 'Give your princess a sparkling look! ✨'
-];
-
-function newChallenge(){
- challengeIndex=(challengeIndex+1)%challenges.length;
- document.getElementById('challenge').textContent=challenges[challengeIndex];
+function battle(){
+let a=Object.keys(looks[0]).length;
+let b=Object.keys(looks[1]).length;
+document.getElementById("gameResult").textContent=
+a===b?"IT'S A TIE! BOTH QUEENS! 👑":
+a>b?"ICE PRINCESS WINS! ❄️":"SUNSHINE GIRL WINS! 🌺";
+reward(25,1);
 }
 
-function saveLook(){
- const area=document.getElementById('avatar'+current);
- const doll=area.querySelector('.doll');
- const hair=area.querySelector('.hair');
- const makeup=area.querySelector('.makeup');
- const dress=area.querySelector('.dress');
- const accessory=area.querySelector('.accessory');
- const canvas=document.createElement('canvas');
- canvas.width=600;canvas.height=700;
- const ctx=canvas.getContext('2d');
-
- const bg=ctx.createLinearGradient(0,0,600,700);
- bg.addColorStop(0,current===1?'#b6dfff':'#b8ffd7');
- bg.addColorStop(1,'#ffe0ef');
- ctx.fillStyle=bg;ctx.fillRect(0,0,600,700);
-
- ctx.textAlign='center';
- ctx.font='150px serif';
- ctx.fillText(doll.textContent,300,340);
- ctx.font='90px serif';
- ctx.fillText(hair.textContent,300,170);
- ctx.fillText(accessory.textContent,300,100);
- ctx.font='55px serif';
- ctx.fillText(makeup.textContent,300,410);
- ctx.font='110px serif';
- ctx.fillText(dress.textContent,300,570);
- ctx.font='28px sans-serif';
- ctx.fillStyle='#873d80';
- ctx.fillText(current===1?'Ice Princess':'Flower Princess',300,660);
-
- const link=document.createElement('a');
- link.download='my-princess-look.png';
- link.href=canvas.toDataURL('image/png');
- link.click();
-
- looks++;
- document.getElementById('looks').textContent=looks;
- document.getElementById('message').textContent='📸 Your princess look has been saved!';
+function surprise(){
+let prizes=[10,20,50,100];
+let p=prizes[Math.floor(Math.random()*4)];
+reward(p,1);
+document.getElementById("gameResult").textContent="🎁 SURPRISE! "+p+" COINS + 1 GEM!";
 }
 
-function resetLook(){
- const s=state[current];
- s.makeup='';s.hair='';
- s.dress='👗';
- s.accessory=current===1?'👑':'🌺';
- s.background=current-1;
- ['makeup','hair'].forEach(t=>document.getElementById(t+current).textContent='');
- document.getElementById('dress'+current).textContent='👗';
- document.getElementById('accessory'+current).textContent=s.accessory;
- document.getElementById('avatar'+current).style.background=backgrounds[s.background];
- document.getElementById('message').textContent='Fresh new look! Start styling! 💗';
+function judge(){
+let total=Object.values(looks[0]).length+
+Object.values(looks[1]).length;
+document.getElementById("gameResult").textContent=
+total>=10?"🏆 FASHION SUPERSTAR!!!":
+total>=5?"👑 RUNWAY QUEEN!!!":"🌸 KEEP STYLING!!!";
+reward(20,1);
 }
 
-renderOptions();
+function resetGame(){
+coins=100;gems=5;level=1;score=0;
+looks=[{},{}];
+document.getElementById("face0").textContent="👸🏻";
+document.getElementById("face1").textContent="👩🏻‍🦰";
+render();
+}
+render();
 </script>
 </body>
 </html>
