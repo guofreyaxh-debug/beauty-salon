@@ -4,158 +4,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ultimate Fashion Party 2.0</title>
+<title>Ultimate Fashion Party</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;padding:15px;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ color:#773d83;
+ background:linear-gradient(135deg,#ffd6ec,#d9d6ff,#c9f3ff);
 }
 
-body {
-  margin: 0;
-  padding: 15px;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: #773d83;
-  background: linear-gradient(135deg,#ffd6ec,#d9d6ff,#c9f3ff);
+h1{font-size:28px}
+
+.panel{
+ background:white;
+ border-radius:20px;
+ padding:15px;
+ margin:12px auto;
+ max-width:650px;
+ box-shadow:0 5px 15px #8e559933;
 }
 
-h1 { font-size: 28px; }
-
-.panel {
-  background: white;
-  border-radius: 20px;
-  padding: 15px;
-  margin: 12px auto;
-  max-width: 650px;
-  box-shadow: 0 5px 15px #8e559933;
+button{
+ border:0;
+ border-radius:13px;
+ padding:12px;
+ margin:4px;
+ background:#ed8bc9;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ touch-action:manipulation;
 }
 
-button {
-  border: 0;
-  border-radius: 13px;
-  padding: 12px;
-  margin: 4px;
-  background: #ed8bc9;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  touch-action: manipulation;
+button:active{transform:scale(.94)}
+
+button.selected{background:#8f64d9}
+
+.stats{
+ display:flex;
+ justify-content:space-around;
+ gap:8px;
+ flex-wrap:wrap;
 }
 
-button:active {
-  transform: scale(.94);
+.stats span{font-weight:bold}
+
+#stage{
+ position:relative;
+ margin:auto;
+ width:min(100%,380px);
+ height:390px;
+ border-radius:22px;
+ overflow:hidden;
+ background:linear-gradient(#d7edff,#f9d7f0);
+ border:4px solid white;
+ touch-action:none;
 }
 
-button.selected {
-  background: #8f64d9;
+#character,#dress{
+ position:absolute;
+ left:50%;
+ transform:translate(-50%,-50%);
+ cursor:grab;
+ touch-action:none;
+ user-select:none;
+ white-space:nowrap;
 }
 
-.stats {
-  display: flex;
-  justify-content: space-around;
-  gap: 8px;
-  flex-wrap: wrap;
+#character{
+ top:45%;
+ font-size:125px;
+ z-index:2;
 }
 
-.stats span {
-  font-weight: bold;
+#dress{
+ top:75%;
+ font-size:65px;
+ z-index:3;
 }
 
-#stage {
-  position: relative;
-  margin: auto;
-  width: min(100%,380px);
-  height: 390px;
-  border-radius: 22px;
-  overflow: hidden;
-  background: linear-gradient(#d7edff,#f9d7f0);
-  border: 4px solid white;
-  touch-action: none;
+#character:active,#dress:active{cursor:grabbing}
+
+#decorations{
+ position:absolute;
+ inset:0;
+ z-index:4;
+ pointer-events:none;
 }
 
-#character {
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  transform: translate(-50%,-50%);
-  font-size: 125px;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
+.sticker{
+ position:absolute;
+ font-size:43px;
+ cursor:grab;
+ touch-action:none;
+ user-select:none;
+ transform:translate(-50%,-50%);
+ line-height:1.2;
+ pointer-events:auto;
 }
 
-#decorations {
-  position: absolute;
-  inset: 0;
+.sticker.selected{
+ outline:2px dashed #bd52b6;
+ border-radius:50%;
 }
 
-.sticker {
-  position: absolute;
-  font-size: 43px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transform: translate(-50%,-50%);
-  line-height: 1.2;
+#tray{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:5px;
 }
 
-.sticker.selected {
-  outline: 2px dashed #bd52b6;
-  border-radius: 50%;
+.item{
+ background:#f5e2ff;
+ color:#773d83;
+ font-size:24px;
+ padding:10px;
 }
 
-#tray {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
+input[type=range]{
+ width:100%;
+ accent-color:#e56bb5;
 }
 
-.item {
-  background: #f5e2ff;
-  color: #773d83;
-  font-size: 24px;
-  padding: 10px;
+label{
+ display:block;
+ margin-top:12px;
+ font-weight:bold;
 }
 
-input[type=range] {
-  width: 100%;
-  accent-color: #e56bb5;
+#timer{
+ font-size:30px;
+ font-weight:bold;
 }
 
-label {
-  display: block;
-  margin-top: 12px;
-  font-weight: bold;
+#dancepad{
+ display:flex;
+ justify-content:center;
+ gap:8px;
 }
 
-#timer {
-  font-size: 30px;
-  font-weight: bold;
+#dancepad button{
+ font-size:23px;
+ min-width:55px;
 }
 
-#dancepad {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
+#message{
+ font-weight:bold;
+ min-height:24px;
 }
 
-#dancepad button {
-  font-size: 23px;
-  min-width: 55px;
+#rhythm,#result{
+ font-weight:bold;
+ padding:10px;
 }
-
-#message {
-  font-weight: bold;
-  min-height: 24px;
-}
-
-#rhythm, #result {
-  font-weight: bold;
-  padding: 10px;
-}
-
 </style>
 </head>
 
@@ -165,693 +171,619 @@ label {
 <p>Drag it! Style it! Dance! WIN!!!</p>
 
 <div class="panel stats">
-  <span>💰 Coins: <b id="coins">100</b></span>
-  <span>💎 Gems: <b id="gems">5</b></span>
-  <span>⭐ Score: <b id="score">0</b></span>
+<span>💰 Coins: <b id="coins">100</b></span>
+<span>💎 Gems: <b id="gems">5</b></span>
+<span>⭐ Score: <b id="score">0</b></span>
 </div>
 
 <!-- DRESS UP STUDIO -->
 
 <div class="panel">
-  <h2>👸 YOUR DRESS-UP STUDIO</h2>
+<h2>👸 YOUR DRESS-UP STUDIO</h2>
 
-  <button onclick="setGirl(0)">❄️ Ice Princess</button>
-  <button onclick="setGirl(1)">🌺 Sunshine Girl</button>
+<button onclick="setGirl(0)">❄️ Ice Princess</button>
+<button onclick="setGirl(1)">🌺 Sunshine Girl</button>
 
-  <div id="stage">
-    <div id="character">👸🏻</div>
-    <div id="decorations"></div>
-  </div>
+<div id="stage">
+<div id="character">👸🏻</div>
+<div id="dress">👗</div>
+<div id="decorations"></div>
+</div>
 
-  <p>🖐️ Drag decorations onto your girl!</p>
-  <p id="message">Let's make MAGIC! ✨</p>
+<p>👸 Drag your girl and dress around!</p>
+<p>🎀 Drag decorations onto your girl!</p>
+<p id="message">Let's make MAGIC! ✨</p>
 </div>
 
 <!-- ACCESSORY SHOP -->
 
 <div class="panel">
-  <h2>🎀 ACCESSORY SHOP</h2>
-  <p>Drag an item into the makeover area!</p>
-
-  <div id="tray"></div>
-
-  <button onclick="clearDecorations()">
-    🧹 Clear decorations
-  </button>
+<h2>🎀 ACCESSORY SHOP</h2>
+<p>Drag an item into the makeover area!</p>
+<div id="tray"></div>
+<button onclick="clearDecorations()">🧹 Clear decorations</button>
 </div>
 
 <!-- SIZE CUSTOMIZER -->
 
 <div class="panel">
-  <h2>📏 SIZE CUSTOMIZER</h2>
+<h2>📏 SIZE CUSTOMIZER</h2>
 
-  <label>👸 Girl Size</label>
-  <input
-    type="range"
-    id="girlSizeSlider"
-    min="60"
-    max="200"
-    value="125"
-    oninput="changeGirlSize(this.value)"
-  >
+<label>👸 Girl Size</label>
+<input type="range" id="girlSizeSlider"
+min="60" max="200" value="125"
+oninput="changeGirlSize(this.value)">
+<p id="girlSizeText">Girl size: 125px</p>
 
-  <p id="girlSizeText">Girl size: 125px</p>
+<label>👗 Dress Size</label>
+<input type="range" id="dressSizeSlider"
+min="30" max="150" value="65"
+oninput="changeDressSize(this.value)">
+<p id="dressSizeText">Dress size: 65px</p>
 
-  <label>🎀 Decoration Size</label>
-  <input
-    type="range"
-    id="decorationSizeSlider"
-    min="20"
-    max="100"
-    value="43"
-    oninput="changeDecorationSize(this.value)"
-  >
-
-  <p id="decorationSizeText">Decoration size: 43px</p>
-
-  <p>✨ Select an accessory to resize it individually!</p>
+<label>🎀 Decoration Size</label>
+<input type="range" id="decorationSizeSlider"
+min="20" max="100" value="43"
+oninput="changeDecorationSize(this.value)">
+<p id="decorationSizeText">Decoration size: 43px</p>
 </div>
 
 <!-- MAKEUP -->
 
 <div class="panel">
-  <h2>💄 MAKEUP MIXER</h2>
+<h2>💄 MAKEUP MIXER</h2>
 
-  <label>🌸 Blush intensity</label>
-  <input
-    type="range"
-    min="0"
-    max="100"
-    value="30"
-    oninput="makeup('blush',this.value)"
-  >
+<label>🌸 Blush intensity</label>
+<input type="range" min="0" max="100" value="30"
+oninput="makeup('blush',this.value)">
 
-  <label>✨ Sparkle intensity</label>
-  <input
-    type="range"
-    min="0"
-    max="100"
-    value="30"
-    oninput="makeup('sparkle',this.value)"
-  >
+<label>✨ Sparkle intensity</label>
+<input type="range" min="0" max="100" value="30"
+oninput="makeup('sparkle',this.value)">
 
-  <label>💋 Lip color intensity</label>
-  <input
-    type="range"
-    min="0"
-    max="100"
-    value="30"
-    oninput="makeup('lips',this.value)"
-  >
+<label>💋 Lip color intensity</label>
+<input type="range" min="0" max="100" value="30"
+oninput="makeup('lips',this.value)">
 
-  <p id="makeupText">Your makeup is looking fabulous!</p>
+<p id="makeupText">Your makeup is looking fabulous!</p>
 </div>
 
 <!-- STYLE CUSTOMIZER -->
 
 <div class="panel">
-  <h2>🎨 CUSTOMIZE YOUR STYLE</h2>
+<h2>🎨 CUSTOMIZE YOUR STYLE</h2>
 
-  <button onclick="changeHair()">💇 Change Hair</button>
-  <button onclick="changeDress()">👗 Change Dress</button>
-  <button onclick="changeBackground()">🌈 Change Background</button>
-  <button onclick="pose()">💃 Dance Pose</button>
+<button onclick="changeHair()">💇 Change Hair</button>
+<button onclick="changeDress()">👗 Change Dress</button>
+<button onclick="changeBackground()">🌈 Change Background</button>
+<button onclick="pose()">💃 Dance Pose</button>
 </div>
 
 <!-- DANCE CHALLENGE -->
 
 <div class="panel">
-  <h2>🎵 RHYTHM DANCE CHALLENGE</h2>
+<h2>🎵 RHYTHM DANCE CHALLENGE</h2>
 
-  <p>Watch the arrows and press the matching key!</p>
+<p>Watch the arrows and press the matching key!</p>
 
-  <div id="dancepad">
-    <button id="up">⬆️</button>
-    <button id="left">⬅️</button>
-    <button id="down">⬇️</button>
-    <button id="right">➡️</button>
-  </div>
+<div id="dancepad">
+<button id="up">⬆️</button>
+<button id="left">⬅️</button>
+<button id="down">⬇️</button>
+<button id="right">➡️</button>
+</div>
 
-  <div id="rhythm">Press START to dance!</div>
+<div id="rhythm">Press START to dance!</div>
 
-  <button onclick="startDance()">🎵 START DANCE!</button>
+<button onclick="startDance()">🎵 START DANCE!</button>
 </div>
 
 <!-- SPEED MAKEOVER -->
 
 <div class="panel">
-  <h2>⏱️ SPEED MAKEOVER</h2>
+<h2>⏱️ SPEED MAKEOVER</h2>
 
-  <div id="timer">20</div>
+<div id="timer">20</div>
 
-  <p>Put five accessories on your girl before time runs out!</p>
+<p>Put five accessories on your girl before time runs out!</p>
 
-  <button onclick="startTimer()">🚀 START CHALLENGE</button>
+<button onclick="startTimer()">🚀 START CHALLENGE</button>
 
-  <p id="timerMessage"></p>
+<p id="timerMessage"></p>
 </div>
 
 <!-- FASHION JUDGES -->
 
 <div class="panel">
-  <h2>🏆 FASHION JUDGES</h2>
+<h2>🏆 FASHION JUDGES</h2>
 
-  <button onclick="judge()">👑 JUDGE MY LOOK!</button>
+<button onclick="judge()">👑 JUDGE MY LOOK!</button>
 
-  <div id="result">Your runway awaits!</div>
+<div id="result">Your runway awaits!</div>
 </div>
 
 <script>
 
 // GAME VARIABLES
 
-let coins = 100;
-let gems = 5;
-let score = 0;
-let girl = 0;
+let coins=100;
+let gems=5;
+let score=0;
 
-let hair = ['👸🏻','👩🏻‍🦰'];
-let dresses = ['👗','👘','🥻','🩱'];
+let hair=['👸🏻','👩🏻‍🦰'];
+let dresses=['👗','👘','🥻','🩱'];
 
-let hairIndex = 0;
-let dressIndex = 0;
-let bgIndex = 0;
+let hairIndex=0;
+let dressIndex=0;
+let bgIndex=0;
 
-let girlSize = 125;
-let decorationSize = 43;
+let girlSize=125;
+let dressSize=65;
+let decorationSize=43;
 
-let backgrounds = [
-  'linear-gradient(#d7edff,#f9d7f0)',
-  'linear-gradient(#ffe0a5,#ffb3db)',
-  'linear-gradient(#b5f5db,#c7caff)',
-  'linear-gradient(#d4c1ff,#ffdbef)'
+let girlX=50;
+let girlY=45;
+let dressX=50;
+let dressY=75;
+
+let backgrounds=[
+ 'linear-gradient(#d7edff,#f9d7f0)',
+ 'linear-gradient(#ffe0a5,#ffb3db)',
+ 'linear-gradient(#b5f5db,#c7caff)',
+ 'linear-gradient(#d4c1ff,#ffdbef)'
 ];
 
-let makeupValues = {
-  blush: 30,
-  sparkle: 30,
-  lips: 30
+let makeupValues={
+ blush:30,
+ sparkle:30,
+ lips:30
 };
 
-let count = 0;
-let selected = null;
-let drag = null;
+let count=0;
+let selected=null;
+let drag=null;
+let movingElement=null;
+let timerInterval=null;
 
-let timerInterval = null;
+let sequence=[];
+let step=0;
 
-let sequence = [];
-let step = 0;
-
-let accessories = [
-  '👑','🎀','🌸','💎','🦋','🌻','✨',
-  '💖','🌈','🐱','🐰','⭐','🪄','🌺'
+let accessories=[
+ '👑','🎀','🌸','💎','🦋','🌻','✨',
+ '💖','🌈','🐱','🐰','⭐','🪄','🌺'
 ];
 
-const stage = document.getElementById('stage');
-const deco = document.getElementById('decorations');
-const character = document.getElementById('character');
-
+const stage=document.getElementById('stage');
+const deco=document.getElementById('decorations');
+const character=document.getElementById('character');
+const dress=document.getElementById('dress');
 
 // UPDATE STATS
 
-function update() {
-  document.getElementById('coins').textContent = coins;
-  document.getElementById('gems').textContent = gems;
-  document.getElementById('score').textContent = score;
+function update(){
+ document.getElementById('coins').textContent=coins;
+ document.getElementById('gems').textContent=gems;
+ document.getElementById('score').textContent=score;
 }
 
-function message(t) {
-  document.getElementById('message').textContent = t;
+function message(t){
+ document.getElementById('message').textContent=t;
 }
 
+// CHANGE GIRL
 
-// CHANGE CHARACTER
-
-function setGirl(n) {
-  girl = n;
-  hairIndex = n;
-
-  character.textContent =
-    hair[hairIndex] + ' ' + dresses[dressIndex];
-
-  clearDecorations();
-
-  message(
-    n === 0
-    ? '❄️ Ice Princess selected!'
-    : '🌺 Sunshine Girl selected!'
-  );
+function setGirl(n){
+ hairIndex=n;
+ character.textContent=hair[hairIndex];
+ dress.textContent=dresses[dressIndex];
+ clearDecorations();
+ message(n===0?'❄️ Ice Princess selected!':'🌺 Sunshine Girl selected!');
 }
 
+// SIZE CHANGERS
 
-// GIRL SIZE CHANGER
-
-function changeGirlSize(value) {
-  girlSize = Number(value);
-
-  character.style.fontSize = girlSize + 'px';
-
-  document.getElementById('girlSizeText').textContent =
-    'Girl size: ' + girlSize + 'px';
+function changeGirlSize(value){
+ girlSize=Number(value);
+ character.style.fontSize=girlSize+'px';
+ document.getElementById('girlSizeText').textContent=
+ 'Girl size: '+girlSize+'px';
 }
 
-
-// DECORATION SIZE CHANGER
-
-function changeDecorationSize(value) {
-  decorationSize = Number(value);
-
-  document.getElementById('decorationSizeText').textContent =
-    'Decoration size: ' + decorationSize + 'px';
-
-  if (selected) {
-    selected.style.fontSize = decorationSize + 'px';
-  }
+function changeDressSize(value){
+ dressSize=Number(value);
+ dress.style.fontSize=dressSize+'px';
+ document.getElementById('dressSizeText').textContent=
+ 'Dress size: '+dressSize+'px';
 }
 
+function changeDecorationSize(value){
+ decorationSize=Number(value);
+ document.getElementById('decorationSizeText').textContent=
+ 'Decoration size: '+decorationSize+'px';
 
-// ACCESSORY TRAY
+ if(selected){
+  selected.style.fontSize=decorationSize+'px';
+ }
+}
 
-function buildTray() {
-  let tray = document.getElementById('tray');
+// ACCESSORY SHOP
 
-  accessories.forEach((a) => {
-    let b = document.createElement('button');
+function buildTray(){
+ let tray=document.getElementById('tray');
 
-    b.className = 'item';
-    b.textContent = a;
+ accessories.forEach(a=>{
+  let b=document.createElement('button');
+  b.className='item';
+  b.textContent=a;
 
-    b.addEventListener('pointerdown', e => {
-      startDrag(e,a);
-    });
-
-    tray.appendChild(b);
+  b.addEventListener('pointerdown',e=>{
+   startDrag(e,a);
   });
+
+  tray.appendChild(b);
+ });
 }
 
+// DECORATION DRAGGING
 
-// DRAG DECORATIONS
+function startDrag(e,emoji){
+ e.preventDefault();
 
-function startDrag(e,emoji) {
-  e.preventDefault();
+ let el=document.createElement('div');
+ el.className='sticker';
+ el.textContent=emoji;
+ el.style.fontSize=decorationSize+'px';
+ el.style.left='50%';
+ el.style.top='50%';
 
-  let el = document.createElement('div');
+ deco.appendChild(el);
 
-  el.className = 'sticker';
-  el.textContent = emoji;
-  el.style.fontSize = decorationSize + 'px';
-
-  el.style.left = '50%';
-  el.style.top = '50%';
-
-  deco.appendChild(el);
-
-  drag = el;
-
-  selectSticker(el);
-
-  moveDrag(e);
+ drag=el;
+ selectSticker(el);
+ moveDrag(e);
 }
 
+function moveDrag(e){
+ if(!drag)return;
 
-function moveDrag(e) {
-  if (!drag) return;
+ let r=stage.getBoundingClientRect();
 
-  let r = stage.getBoundingClientRect();
+ let x=e.clientX-r.left;
+ let y=e.clientY-r.top;
 
-  let x = e.clientX - r.left;
-  let y = e.clientY - r.top;
+ drag.style.left=
+ Math.max(15,Math.min(r.width-15,x))+'px';
 
-  drag.style.left =
-    Math.max(15,Math.min(r.width-15,x)) + 'px';
-
-  drag.style.top =
-    Math.max(15,Math.min(r.height-15,y)) + 'px';
+ drag.style.top=
+ Math.max(15,Math.min(r.height-15,y))+'px';
 }
-
 
 document.addEventListener('pointermove',moveDrag);
 
-document.addEventListener('pointerup',() => {
-
-  if (drag) {
-
-    if (!drag.dataset.added) {
-      drag.dataset.added = 'true';
-
-      count++;
-      coins += 5;
-      score += 10;
-
-      update();
-
-      message('✨ FABULOUS! Decoration added! +10 points!');
-    }
-
-    selectSticker(drag);
-
-    drag = null;
+document.addEventListener('pointerup',()=>{
+ if(drag){
+  if(!drag.dataset.added){
+   drag.dataset.added='true';
+   count++;
+   coins+=5;
+   score+=10;
+   update();
+   message('✨ FABULOUS! Decoration added! +10 points!');
   }
-});
 
+  selectSticker(drag);
+  drag=null;
+ }
+});
 
 // SELECT DECORATION
 
-function selectSticker(el) {
+function selectSticker(el){
+ if(selected)selected.classList.remove('selected');
 
-  if (selected) {
-    selected.classList.remove('selected');
-  }
+ selected=el;
+ el.classList.add('selected');
 
-  selected = el;
+ decorationSize=parseFloat(el.style.fontSize)||43;
 
-  el.classList.add('selected');
+ document.getElementById('decorationSizeSlider').value=
+ decorationSize;
 
-  decorationSize =
-    parseFloat(el.style.fontSize) || 43;
-
-  document.getElementById('decorationSizeSlider').value =
-    decorationSize;
-
-  document.getElementById('decorationSizeText').textContent =
-    'Decoration size: ' + decorationSize + 'px';
+ document.getElementById('decorationSizeText').textContent=
+ 'Decoration size: '+decorationSize+'px';
 }
-
 
 // MOVE EXISTING DECORATIONS
 
-deco.addEventListener('pointerdown',e => {
+deco.addEventListener('pointerdown',e=>{
+ let el=e.target.closest('.sticker');
+ if(!el)return;
 
-  let el = e.target.closest('.sticker');
+ e.stopPropagation();
 
-  if (!el) return;
-
-  e.stopPropagation();
-
-  selectSticker(el);
-
-  drag = el;
+ selectSticker(el);
+ drag=el;
 });
-
 
 // REMOVE DECORATION WITH DOUBLE CLICK
 
-stage.addEventListener('dblclick',e => {
+stage.addEventListener('dblclick',e=>{
+ let el=e.target.closest('.sticker');
 
-  let el = e.target.closest('.sticker');
+ if(el){
+  el.remove();
+  count=Math.max(0,count-1);
 
-  if (el) {
-
-    el.remove();
-
-    count = Math.max(0,count-1);
-
-    if (selected === el) {
-      selected = null;
-    }
-  }
+  if(selected===el)selected=null;
+ }
 });
-
 
 // CLEAR DECORATIONS
 
-function clearDecorations() {
-
-  deco.innerHTML = '';
-
-  selected = null;
-  drag = null;
-  count = 0;
-
-  message('🧹 Decorations cleared!');
+function clearDecorations(){
+ deco.innerHTML='';
+ selected=null;
+ drag=null;
+ count=0;
+ message('🧹 Decorations cleared!');
 }
 
+// MOVE GIRL AND DRESS
+
+function moveCharacterElement(element,x,y){
+ element.style.left=x+'%';
+ element.style.top=y+'%';
+ element.style.transform='translate(-50%,-50%)';
+}
+
+function startMoving(element,event){
+ event.preventDefault();
+ event.stopPropagation();
+
+ movingElement=element;
+ element.setPointerCapture(event.pointerId);
+}
+
+function moveCharacter(event){
+ if(!movingElement)return;
+
+ const rect=stage.getBoundingClientRect();
+
+ const x=((event.clientX-rect.left)/rect.width)*100;
+ const y=((event.clientY-rect.top)/rect.height)*100;
+
+ const boundedX=Math.max(5,Math.min(95,x));
+ const boundedY=Math.max(5,Math.min(95,y));
+
+ moveCharacterElement(movingElement,boundedX,boundedY);
+
+ if(movingElement===character){
+  girlX=boundedX;
+  girlY=boundedY;
+ }
+
+ if(movingElement===dress){
+  dressX=boundedX;
+  dressY=boundedY;
+ }
+}
+
+character.addEventListener('pointerdown',event=>{
+ startMoving(character,event);
+});
+
+dress.addEventListener('pointerdown',event=>{
+ startMoving(dress,event);
+});
+
+character.addEventListener('pointermove',event=>{
+ if(movingElement===character)moveCharacter(event);
+});
+
+dress.addEventListener('pointermove',event=>{
+ if(movingElement===dress)moveCharacter(event);
+});
+
+function stopMoving(){
+ movingElement=null;
+}
+
+character.addEventListener('pointerup',stopMoving);
+dress.addEventListener('pointerup',stopMoving);
+character.addEventListener('pointercancel',stopMoving);
+dress.addEventListener('pointercancel',stopMoving);
 
 // MAKEUP
 
-function makeup(type,value) {
+function makeup(type,value){
+ makeupValues[type]=Number(value);
 
-  makeupValues[type] = Number(value);
+ let total=Object.values(makeupValues)
+ .reduce((a,b)=>a+b,0);
 
-  let total =
-    Object.values(makeupValues)
-    .reduce((a,b) => a+b,0);
+ document.getElementById('makeupText').textContent=
+ '💖 Makeup power: '+total+'/300';
 
-  document.getElementById('makeupText').textContent =
-    '💖 Makeup power: ' + total + '/300';
-
-  character.style.filter =
-    'drop-shadow(0 0 ' + (value/10) + 'px pink)';
+ character.style.filter=
+ 'drop-shadow(0 0 '+(value/10)+'px pink)';
 }
-
 
 // CHANGE HAIR
 
-function changeHair() {
+function changeHair(){
+ hairIndex=(hairIndex+1)%hair.length;
+ character.textContent=hair[hairIndex];
 
-  hairIndex = (hairIndex+1) % hair.length;
-
-  character.textContent =
-    hair[hairIndex] + ' ' + dresses[dressIndex];
-
-  coins += 5;
-  score += 5;
-
-  update();
+ coins+=5;
+ score+=5;
+ update();
 }
-
 
 // CHANGE DRESS
 
-function changeDress() {
+function changeDress(){
+ dressIndex=(dressIndex+1)%dresses.length;
+ dress.textContent=dresses[dressIndex];
 
-  dressIndex = (dressIndex+1) % dresses.length;
-
-  character.textContent =
-    hair[hairIndex] + ' ' + dresses[dressIndex];
-
-  coins += 5;
-  score += 5;
-
-  update();
+ coins+=5;
+ score+=5;
+ update();
 }
-
 
 // CHANGE BACKGROUND
 
-function changeBackground() {
-
-  bgIndex = (bgIndex+1) % backgrounds.length;
-
-  stage.style.background = backgrounds[bgIndex];
+function changeBackground(){
+ bgIndex=(bgIndex+1)%backgrounds.length;
+ stage.style.background=backgrounds[bgIndex];
 }
-
 
 // DANCE POSE
 
-function pose() {
+function pose(){
+ character.animate([
+  {
+   transform:'translate(-50%,-50%) rotate(-12deg) scale(1)'
+  },
+  {
+   transform:'translate(-50%,-50%) rotate(12deg) scale(1.2)'
+  },
+  {
+   transform:'translate(-50%,-50%) rotate(0deg) scale(1)'
+  }
+ ],{duration:650});
 
-  character.animate([
-    {
-      transform:
-      'translate(-50%,-50%) rotate(-12deg) scale(1)'
-    },
-    {
-      transform:
-      'translate(-50%,-50%) rotate(12deg) scale(1.2)'
-    },
-    {
-      transform:
-      'translate(-50%,-50%) rotate(0deg) scale(1)'
-    }
-  ], {
-    duration: 650
-  });
-
-  score += 5;
-  coins += 5;
-
-  update();
+ score+=5;
+ coins+=5;
+ update();
 }
-
 
 // FASHION JUDGES
 
-function judge() {
+function judge(){
+ let rating=count*10+
+ Object.values(makeupValues).reduce((a,b)=>a+b,0)/10;
 
-  let rating =
-    count*10 +
-    Object.values(makeupValues)
-    .reduce((a,b) => a+b,0)/10;
+ let result=
+ rating>60?'🏆 FASHION LEGEND!!!':
+ rating>30?'👑 RUNWAY QUEEN!!!':
+ '🌸 RISING STAR!';
 
-  let result =
-    rating > 60
-    ? '🏆 FASHION LEGEND!!!'
-    : rating > 30
-    ? '👑 RUNWAY QUEEN!!!'
-    : '🌸 RISING STAR!';
+ document.getElementById('result').textContent=
+ result+' Your score: '+Math.round(rating);
 
-  document.getElementById('result').textContent =
-    result + ' Your score: ' + Math.round(rating);
-
-  coins += 20;
-  gems++;
-
-  update();
+ coins+=20;
+ gems++;
+ update();
 }
 
+// SPEED MAKEOVER
 
-// SPEED MAKEOVER TIMER
+function startTimer(){
+ clearInterval(timerInterval);
 
-function startTimer() {
+ let time=20;
 
-  clearInterval(timerInterval);
+ document.getElementById('timer').textContent=time;
+ document.getElementById('timerMessage').textContent='GO GO GO!!!';
 
-  let time = 20;
+ timerInterval=setInterval(()=>{
+  time--;
 
-  document.getElementById('timer').textContent = time;
+  document.getElementById('timer').textContent=time;
 
-  document.getElementById('timerMessage').textContent =
-    'GO GO GO!!!';
+  if(time<=0){
+   clearInterval(timerInterval);
 
-  timerInterval = setInterval(() => {
+   document.getElementById('timerMessage').textContent=
+   count>=5?'🎉 YOU WIN!!! +50 coins!':'TIME UP! Try again!';
 
-    time--;
-
-    document.getElementById('timer').textContent = time;
-
-    if (time <= 0) {
-
-      clearInterval(timerInterval);
-
-      document.getElementById('timerMessage').textContent =
-        count >= 5
-        ? '🎉 YOU WIN!!! +50 coins!'
-        : 'TIME UP! Try again!';
-
-      if (count >= 5) {
-
-        coins += 50;
-        gems++;
-        score += 50;
-
-        update();
-      }
-    }
-
-  },1000);
+   if(count>=5){
+    coins+=50;
+    gems++;
+    score+=50;
+    update();
+   }
+  }
+ },1000);
 }
-
 
 // RHYTHM DANCE
 
-const keys = {
-  ArrowUp:'⬆️',
-  ArrowDown:'⬇️',
-  ArrowLeft:'⬅️',
-  ArrowRight:'➡️'
+const keys={
+ ArrowUp:'⬆️',
+ ArrowDown:'⬇️',
+ ArrowLeft:'⬅️',
+ ArrowRight:'➡️'
 };
 
+function startDance(){
+ sequence=Array.from({length:8},()=>Object.keys(keys)[
+ Math.floor(Math.random()*4)]);
 
-function startDance() {
-
-  sequence = Array.from(
-    {length:8},
-    () => Object.keys(keys)[
-      Math.floor(Math.random()*4)
-    ]
-  );
-
-  step = 0;
-
-  showDance();
+ step=0;
+ showDance();
 }
 
+function showDance(){
+ if(step>=sequence.length){
+  document.getElementById('rhythm').textContent=
+  '🏆 PERFECT DANCING! +80 coins!';
 
-function showDance() {
+  coins+=80;
+  gems+=2;
+  score+=80;
+  update();
+  return;
+ }
 
-  if (step >= sequence.length) {
-
-    document.getElementById('rhythm').textContent =
-      '🏆 PERFECT DANCING! +80 coins!';
-
-    coins += 80;
-    gems += 2;
-    score += 80;
-
-    update();
-
-    return;
-  }
-
-  document.getElementById('rhythm').textContent =
-    'DANCE NOW: ' + keys[sequence[step]];
+ document.getElementById('rhythm').textContent=
+ 'DANCE NOW: '+keys[sequence[step]];
 }
-
 
 // KEYBOARD CONTROLS
 
-document.addEventListener('keydown',e => {
+document.addEventListener('keydown',e=>{
+ if(!keys[e.key])return;
 
-  if (!keys[e.key]) return;
-
-  if (sequence.length && step < sequence.length) {
-
-    if (e.key === sequence[step]) {
-
-      step++;
-
-      score += 10;
-      coins += 5;
-
-      showDance();
-
-      update();
-
-    } else {
-
-      document.getElementById('rhythm').textContent =
-        'Oops! Try the right arrow! 😆';
-    }
+ if(sequence.length&&step<sequence.length){
+  if(e.key===sequence[step]){
+   step++;
+   score+=10;
+   coins+=5;
+   showDance();
+   update();
+  }else{
+   document.getElementById('rhythm').textContent=
+   'Oops! Try the right arrow! 😆';
   }
+ }
 });
-
 
 // MOBILE DANCE BUTTONS
 
-Object.keys(keys).forEach(k => {
+Object.keys(keys).forEach(k=>{
+ let id={
+  ArrowUp:'up',
+  ArrowDown:'down',
+  ArrowLeft:'left',
+  ArrowRight:'right'
+ }[k];
 
-  let id = {
-    ArrowUp:'up',
-    ArrowDown:'down',
-    ArrowLeft:'left',
-    ArrowRight:'right'
-  }[k];
-
-  document.getElementById(id).onclick = () => {
-
-    if (sequence.length && step < sequence.length) {
-
-      if (sequence[step] === k) {
-
-        step++;
-
-        score += 10;
-        coins += 5;
-
-        showDance();
-
-        update();
-
-      } else {
-
-        document.getElementById('rhythm').textContent =
-          'Wrong move! Try again!';
-      }
-    }
-  };
+ document.getElementById(id).onclick=()=>{
+  if(sequence.length&&step<sequence.length){
+   if(sequence[step]===k){
+    step++;
+    score+=10;
+    coins+=5;
+    showDance();
+    update();
+   }else{
+    document.getElementById('rhythm').textContent=
+    'Wrong move! Try again!';
+   }
+  }
+ };
 });
-
 
 // START GAME
 
@@ -859,6 +791,5 @@ buildTray();
 update();
 
 </script>
-
 </body>
 </html>
