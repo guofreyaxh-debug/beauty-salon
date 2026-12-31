@@ -1,819 +1,465 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ultimate Princess Fashion World 💖</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Princess Fashion World — Salon Career</title>
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;padding:14px;text-align:center;
- font-family:'Trebuchet MS',Arial,sans-serif;
- color:#994b9d;
- background:linear-gradient(135deg,#ffd6ed,#dcd2ff,#c8f4ff);
-}
-
-h1{
- color:#e44ba8;
- text-shadow:2px 3px white;
- font-size:clamp(24px,6vw,38px);
-}
-
-h2{color:#d94fa9}
-
-.panel{
- background:#fff;border-radius:24px;padding:16px;
- margin:14px auto;max-width:680px;
- box-shadow:0 5px 20px #a65aa533;
-}
-
-button{
- border:2px solid white;border-radius:16px;
- padding:12px;margin:4px;
- background:linear-gradient(135deg,#ffacd9,#df7fc2);
- color:white;font-weight:bold;font-size:14px;
- cursor:pointer;box-shadow:0 3px 7px #d77ab555;
-}
-
-button:hover{filter:brightness(1.1)}
-button:active{transform:scale(.94)}
-
-.stats{
- display:flex;justify-content:space-around;
- flex-wrap:wrap;gap:12px;
-}
-
-#stage{
- position:relative;margin:auto;
- width:min(100%,380px);height:440px;
- border:6px solid white;border-radius:28px;
- overflow:hidden;
- background:linear-gradient(#bfe6ff,#fff0fa);
- box-shadow:0 0 22px #ed9bd8;
-}
-
-#character{
- position:absolute;left:50%;top:50%;
- width:180px;height:370px;
- transform:translate(-50%,-50%);
- transform-origin:center;
- z-index:2;
- filter:drop-shadow(0 5px 8px #e99acb66);
-}
-
-.head{
- position:absolute;top:5px;left:53px;
- width:74px;height:82px;
- background:linear-gradient(135deg,#ffe9dc,#ffd2c5,#f6c4a9);
- border-radius:48% 48% 45% 45%;
- z-index:4;
- box-shadow:inset -5px -5px 10px #e6a58a55;
-}
-
-/* ROYAL CROWN */
-.head::before{
- content:"👑";
- position:absolute;
- top:-37px;left:14px;
- font-size:39px;
- z-index:10;
- filter:drop-shadow(0 3px 4px #e8a2c9);
-}
-
-/* LONG BEAUTIFUL HAIR */
-.hair{
- position:absolute;top:-19px;left:-17px;
- width:108px;height:130px;
- border-radius:48% 48% 35% 35%;
- background:linear-gradient(90deg,#75402d,#c17b49,#75402d);
- z-index:-1;
- box-shadow:inset 0 0 12px #ffffff44;
-}
-
-.hair::before,.hair::after{
- content:"";position:absolute;top:50px;
- width:25px;height:120px;
- background:inherit;border-radius:50%;
-}
-
-.hair::before{left:-4px}
-.hair::after{right:-4px}
-
-.bangs{
- position:absolute;top:-12px;left:3px;
- width:68px;height:43px;
- border-radius:50% 50% 40% 40%;
- background:inherit;
- z-index:5;
-}
-
-.face{position:absolute;inset:0;z-index:6}
-
-.eye{
- position:absolute;top:31px;
- width:17px;height:23px;
- background:linear-gradient(#38233f,#70416e);
- border-radius:50%;
- box-shadow:inset 0 -6px #b77ba9,
- 0 0 5px #c77bbd88;
-}
-
-.eye::after{
- content:"";position:absolute;
- top:3px;left:3px;width:7px;height:7px;
- background:white;border-radius:50%;
- box-shadow:4px 8px 0 -2px white;
-}
-
-.eye.left{left:13px}
-.eye.right{right:13px}
-
-.lash{
- position:absolute;top:26px;
- width:22px;height:10px;
- border-top:3px solid #493047;
-}
-
-.lash.left{left:11px;transform:rotate(-12deg)}
-.lash.right{right:11px;transform:rotate(12deg)}
-
-.blush{
- position:absolute;top:54px;
- width:21px;height:11px;
- background:#ff8eae99;
- border-radius:50%;
- filter:blur(1px);
-}
-
-.blush.left{left:5px}
-.blush.right{right:5px}
-
-.nose{
- position:absolute;top:56px;left:34px;
- width:5px;height:4px;
- background:#e99a8b;border-radius:50%;
-}
-
-.mouth{
- position:absolute;top:64px;left:28px;
- width:19px;height:10px;
- border-bottom:3px solid #d65c85;
- border-radius:50%;
-}
-
-.neck{
- position:absolute;top:78px;left:81px;
- width:19px;height:25px;
- background:#f6c9a8;
-}
-
-.body{
- position:absolute;top:98px;left:43px;
- width:94px;height:110px;
-}
-
-.arms{
- position:absolute;top:6px;left:-15px;
- width:120px;height:70px;
- font-size:34px;
-}
-
-.top{
- position:absolute;left:18px;top:0;
- width:58px;height:91px;
- background:linear-gradient(135deg,#ffb1dd,#ed69b4,#ffcae9);
- border:3px solid white;
- border-radius:25px 25px 12px 12px;
- box-shadow:inset 0 0 10px #ffffff88,
- 0 4px 12px #dc77b755;
-}
-
-.skirt{
- position:absolute;top:170px;left:20px;
- width:140px;height:110px;
- display:flex;align-items:center;
- justify-content:center;
- font-size:83px;z-index:4;
- filter:drop-shadow(0 7px 8px #d77bbd88);
-}
-
-.skirt::after{
- content:"";position:absolute;inset:0;
- border-bottom:3px solid #fff8;
- pointer-events:none;
-}
-
-.legs{
- position:absolute;top:270px;left:67px;
- display:flex;gap:24px;
-}
-
-.leg{
- width:13px;height:48px;
- background:#f6c9a8;border-radius:10px;
-}
-
-.shoes{
- position:absolute;top:318px;left:47px;
- font-size:25px;
-}
-
-#decorations{
- position:absolute;inset:0;z-index:8;
- pointer-events:none;
-}
-
-.sticker{
- position:absolute;
- transform:translate(-50%,-50%);
- font-size:38px;
- pointer-events:auto;
- touch-action:none;
- user-select:none;
- cursor:grab;
-}
-
-.sticker.selected{
- outline:2px dashed #d64da8;
- border-radius:50%;
-}
-
-.tray{
- display:flex;flex-wrap:wrap;
- justify-content:center;gap:5px;
-}
-
-.item{
- background:#f7e4ff;
- color:#873e91;
- font-size:26px;
-}
-
-label{
- display:block;margin-top:12px;
- font-weight:bold;
-}
-
-input[type=range]{
- width:100%;accent-color:#ed8bc9;
-}
-
-#message{
- min-height:24px;font-weight:bold;
-}
-
-#result{
- font-size:21px;
- font-weight:bold;padding:12px;
-}
-
-#timer{
- font-size:35px;
- font-weight:bold;color:#ed71bd;
-}
-
-.sparkle{
- position:absolute;
- pointer-events:none;
- animation:twinkle 1.5s infinite alternate;
-}
-
-@keyframes twinkle{
- from{opacity:.3;transform:scale(.7) rotate(0deg)}
- to{opacity:1;transform:scale(1.3) rotate(30deg)}
-}
-
-@keyframes dance{
- 0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}
- 50%{transform:translate(-50%,-50%) rotate(5deg) translateY(-8px)}
-}
-
-@media(max-width:400px){
- .panel{padding:12px}
- #stage{height:420px}
-}
+:root{--ink:#382839;--muted:#806f80;--paper:#fffdfb;--line:#eadde5;--pink:#a94672;--deep:#733250;--rose:#f9e7eb;--gold:#aa763e;--sage:#567b69;--shadow:0 8px 30px #7e4c6810}
+*{box-sizing:border-box}body{margin:0;background:#f7f2f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #bb7196;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.48}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal}header{height:76px;background:#fffdfb;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1440px)/2));gap:18px;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:13px;white-space:nowrap}.brand-mark{width:40px;height:40px;border:1px solid #c38e95;border-radius:50%;display:grid;place-items:center;color:var(--deep);font-family:Georgia;font-size:26px;background:#fff8f5}.brand h1{font-size:21px;letter-spacing:-.5px}.brand small{display:block;font-size:9px;font-weight:bold;letter-spacing:2.1px;color:var(--muted);margin-top:4px}.stats{display:flex;gap:10px;align-items:center}.stat{display:flex;align-items:center;padding:8px 11px;gap:8px;border-radius:12px;background:#f7f1f1;white-space:nowrap}.stat i{width:24px;height:24px;display:grid;place-items:center;font-style:normal;border-radius:50%;font-family:Georgia;font-weight:bold}.coin{background:#f1dca5;color:#85602d}.gem{background:#e8dbf3;color:#9060a4}.rep{background:#dcece3;color:#547966}.stat span{font-size:10px;color:var(--muted);display:block;line-height:1.25}.stat b{font-size:14px;color:var(--ink)}.shell{max-width:1440px;padding:26px 26px 48px;margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px;border-bottom:1px solid var(--line)}.nav-items{display:flex;gap:24px;overflow:auto}.nav-items button{background:none;padding:13px 0;color:var(--muted);font-weight:bold;white-space:nowrap;border-bottom:2px solid transparent}.nav-items button.active{border-color:var(--pink);color:var(--pink)}.day-label{font-size:11px;font-weight:bold;letter-spacing:.7px;color:var(--muted);white-space:nowrap}.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:25px 0 18px}.page-title h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.3px}.page-title p{color:var(--muted);margin-top:7px;line-height:1.5}.tag{font-size:10px;letter-spacing:1.3px;font-weight:bold;color:var(--pink);text-transform:uppercase}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.workspace{display:grid;grid-template-columns:250px minmax(325px,1.05fr) minmax(310px,.98fr);gap:18px;align-items:start}.brief{padding:18px}.brief .tag{margin-bottom:12px}.client{display:flex;gap:12px;align-items:center}.portrait{width:68px;height:76px;object-fit:cover;border-radius:12px;background:#eee0e9}.client h3{font-size:24px}.client small{color:var(--muted);font-size:11px}.quote{line-height:1.6;color:#5e495b;background:#f9f1f3;padding:13px;border-radius:10px;margin:14px 0 18px;font-size:13px}.match-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:bold}.progress{height:7px;border-radius:10px;background:#f0e5ea;overflow:hidden;margin:10px 0 15px}.progress>div{height:100%;background:linear-gradient(90deg,#bc6e92,#d99aaf);border-radius:inherit;transition:width .25s}.requirement{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #f2e8ec}.check{display:grid;place-items:center;border:1px solid #d8c9d2;color:transparent;border-radius:50%;width:20px;height:20px;flex:none;font-weight:bold;font-size:12px}.requirement.ok .check{background:#dfefe4;border-color:#b2d2bc;color:#497256}.requirement strong{display:block;font-size:12px}.requirement small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.tip-box{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--muted);font-size:12px;line-height:1.6}.stage-panel{overflow:hidden}.stage-header{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.stage-header strong{font-size:12px}.stage-header small{font-size:11px;color:var(--muted)}.stage-wrap{position:relative;background:#f5e7ed;overflow:hidden;line-height:0}.stage-wrap canvas{display:block;width:100%;aspect-ratio:460/560;touch-action:none;cursor:default}.stage-wrap canvas.dragging{cursor:grabbing}.stage-footer{padding:13px 15px;display:flex;gap:8px;align-items:center;justify-content:space-between}.subtle{background:#f5edef;color:var(--deep);border:1px solid #eddee5;padding:10px 12px;border-radius:9px;font-weight:bold;font-size:12px}.subtle:hover{background:#eedee5}.primary{color:white;background:var(--pink);padding:12px 17px;border-radius:10px;font-weight:bold;box-shadow:0 4px 10px #a9467222}.primary:hover{background:var(--deep)}.primary:disabled{background:#997b89}.wardrobe{padding:18px}.wardrobe h3{font-size:25px;margin-bottom:12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.tabs button{background:#f7f1f4;border:1px solid #eee3e8;padding:9px 10px;border-radius:8px;font-size:12px;color:var(--muted);font-weight:bold}.tabs button.active{background:var(--deep);border-color:var(--deep);color:#fff}.section-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:12px;color:var(--muted)}.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:left;min-width:0;position:relative;overflow:hidden;transition:transform .15s,border .15s}.item:hover{transform:translateY(-2px);border-color:#cb91ad}.item.active{border:2px solid var(--pink);padding:5px;background:#fff8fc}.item.active:after{content:'✓';position:absolute;top:10px;right:10px;background:var(--pink);color:white;border-radius:50%;width:18px;height:18px;text-align:center;line-height:18px;font-size:11px}.item canvas{display:block;width:100%;border-radius:8px;background:#f8eff2;aspect-ratio:1}.item strong{display:block;font-size:11px;line-height:1.4;margin:6px 2px 2px}.item small{display:block;font-size:10px;color:var(--muted);margin:0 2px 4px}.item.locked canvas{filter:saturate(.72)}.item.locked small{color:var(--gold);font-weight:bold}.accessory-adjust{margin-top:15px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.range-row{display:flex;align-items:center;gap:8px;margin:9px 0}.range-row label{width:55px}.range-row input{flex:1;min-width:0;accent-color:var(--pink)}.range-row span{min-width:32px;text-align:right}.finish{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.finish .primary{width:100%;padding:15px}.finish p{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin-top:9px}.message{margin:12px 0 0;color:var(--sage);font-size:12px;min-height:16px}.hidden{display:none!important}.screen{animation:appear .2s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.shop-grid,.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.shop-card,.album-card{padding:12px;overflow:hidden}.shop-card canvas,.album-card canvas{width:100%;display:block;border-radius:10px;background:#f8eff2}.shop-card h3,.album-card h3{font-size:19px;margin:10px 0 4px}.shop-card p,.album-card p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}.shop-card button,.album-card button{width:100%}.upgrade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.upgrade-card{padding:20px}.room-preview{width:100%;aspect-ratio:2/1;display:block;border-radius:12px}.upgrade-card h3{font-size:25px;margin:18px 0 8px}.upgrade-card p{line-height:1.6;color:var(--muted);margin-bottom:15px}.upgrade-card .primary,.upgrade-card .subtle{width:100%}.empty{padding:45px;text-align:center;color:var(--muted);line-height:1.7}.modal-backdrop{position:fixed;inset:0;background:#30213299;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}.modal{background:var(--paper);width:min(880px,100%);max-height:94vh;overflow:auto;border-radius:20px;box-shadow:0 20px 100px #261a2a44;display:grid;grid-template-columns:minmax(220px,1fr) 1fr;position:relative}.modal canvas{display:block;width:100%;height:100%;max-height:75vh;object-fit:contain;background:#f7e9f1}.modal-content{padding:28px;align-self:center}.modal-content h2{font-size:clamp(29px,4vw,38px);line-height:1.08;margin:9px 0 13px}.modal-content p{line-height:1.6;color:var(--muted);margin-bottom:15px}.modal-content .primary,.modal-content .subtle{width:100%;margin-top:8px}.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:17px 0}.reward-grid div{background:#f8f1f4;border-radius:10px;padding:10px 7px;text-align:center}.reward-grid b{display:block;font-size:21px;color:var(--deep);margin-bottom:3px}.reward-grid small{font-size:10px;color:var(--muted)}.score-large{font:normal 55px Georgia;color:var(--pink);line-height:1}.result-list{font-size:12px;line-height:1.6;margin:10px 0;max-height:160px;overflow:auto}.result-list p{margin:4px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#392c3d;color:white;z-index:40;padding:13px 20px;border-radius:12px;box-shadow:var(--shadow);max-width:90vw;font-size:13px;pointer-events:none}.reset{background:none;color:#957d8b;text-decoration:underline;font-size:11px;padding:14px 0;margin-top:20px}.free-options{margin:12px 0}.free-options label{font-size:12px;display:block;margin-bottom:6px;color:var(--muted)}.free-options select{width:100%;border:1px solid var(--line);background:white;border-radius:9px;padding:10px;color:var(--ink)}
+@media(max-width:1130px){.workspace{grid-template-columns:220px minmax(280px,1fr) minmax(260px,1fr);gap:12px}.wardrobe,.brief{padding:14px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:20px}}
+@media(max-width:880px){header{padding:0 14px;height:66px}.brand h1{font-size:17px}.brand small{font-size:8px;letter-spacing:1px}.stat{padding:7px;gap:4px}.stat i{width:20px;height:20px}.stat span{display:none}.workspace{grid-template-columns:1fr 1fr}.brief{grid-column:1/-1}.brief .brief-body{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}.quote{margin-bottom:0}.tip-box{display:none}.requirements{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.items{grid-template-columns:repeat(3,minmax(0,1fr))}.upgrade-grid{grid-template-columns:1fr}.nav-items{gap:18px}}
+@media(max-width:580px){.brand-mark{display:none}.brand h1{font-size:15px}.brand small{font-size:8px}.stats{gap:4px}.stat{padding:5px}.stat b{font-size:12px}.stat i{width:18px;height:18px;font-size:11px}.shell{padding:12px 12px 35px}.nav{gap:5px}.nav-items{gap:14px}.nav-items button{font-size:12px}.day-label{display:none}.page-title{margin:18px 0 13px;align-items:start;flex-direction:column}.page-title p{font-size:12px}.workspace{grid-template-columns:1fr}.brief .brief-body{display:block}.brief .quote{margin-bottom:13px}.requirement{padding:8px 0}.stage-wrap canvas{max-height:520px;object-fit:contain}.wardrobe{padding:14px}.modal{grid-template-columns:1fr}.modal canvas{max-height:30vh}.modal-content{padding:20px}.shop-grid,.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
-
-<h1>💖 ULTIMATE PRINCESS FASHION WORLD 💖</h1>
-<p>✨ Become the most BEAUTIFUL princess in the kingdom! ✨</p>
-
-<div class="panel stats">
-<span>💰 Coins: <b id="coins">100</b></span>
-<span>💎 Gems: <b id="gems">5</b></span>
-<span>⭐ Score: <b id="score">0</b></span>
+<header>
+<div class="brand"><div class="brand-mark">R</div><div><h1>Princess Fashion World</h1><small>THE ROSETTE SALON</small></div></div>
+<div class="stats" aria-label="Salon balances"><div class="stat"><i class="coin">C</i><div><span>Coins</span><b id="coins">100</b></div></div><div class="stat"><i class="gem">◆</i><div><span>Gems</span><b id="gems">5</b></div></div><div class="stat"><i class="rep">★</i><div><span>Reputation</span><b id="rep">0</b></div></div></div>
+</header>
+<main class="shell">
+<nav class="nav"><div class="nav-items" id="nav"><button data-page="career" class="active">Salon career</button><button data-page="shop">Boutique</button><button data-page="upgrades">Salon upgrades</button><button data-page="album">Lookbook</button><button data-page="creative">Free studio</button></div><div class="day-label" id="dayLabel"></div></nav>
+<section id="studio" class="screen">
+<div class="page-title"><div><div class="tag" id="studioTag">Today's appointment</div><h2 id="studioTitle">The makeover studio</h2><p id="studioSubtitle">Create a look that brings your customer's vision to life.</p></div><span class="day-label" id="appointment"></span></div>
+<div class="workspace">
+<aside class="panel brief" id="brief"></aside>
+<div class="panel stage-panel"><div class="stage-header"><strong id="previewLabel">Live preview</strong><small id="roomLabel"></small></div><div class="stage-wrap"><canvas id="stage" width="920" height="1120" aria-label="Illustrated character makeover preview"></canvas></div><div class="stage-footer"><button class="subtle" id="beforeBtn">Compare before</button><button class="subtle" id="resetLook">Reset look</button></div></div>
+<div class="panel wardrobe"><h3>Wardrobe & beauty</h3><div class="tabs" id="categoryTabs"></div><div class="section-label"><span id="catDescription"></span><span id="ownedCount"></span></div><div id="items" class="items"></div><div id="accessoryAdjust" class="accessory-adjust hidden"><p>Drag the accessory on the illustration to reposition it.</p><div class="range-row"><label for="size">Size</label><input id="size" type="range" min="60" max="150"><span id="sizeVal"></span></div><div class="range-row"><label for="angle">Rotate</label><input id="angle" type="range" min="-45" max="45"><span id="angleVal"></span></div><button class="subtle" id="resetAccessory">Reset placement</button></div><div class="finish"><button class="primary" id="presentBtn">Present makeover</button><p id="finishHint">Review the look before completing the appointment.</p></div><div class="message" id="message" aria-live="polite"></div></div>
 </div>
-
-<div class="panel">
-<h2>👑 CHOOSE YOUR PRINCESS</h2>
-<div class="tray" id="girls"></div>
-
-<div id="stage">
-
-<div id="character">
-
-<div class="head">
-<div class="hair" id="hair"></div>
-<div class="bangs" id="bangs"></div>
-
-<div class="face">
-<div class="lash left"></div>
-<div class="lash right"></div>
-<div class="eye left"></div>
-<div class="eye right"></div>
-<div class="blush left"></div>
-<div class="blush right"></div>
-<div class="nose"></div>
-<div class="mouth"></div>
-</div>
-</div>
-
-<div class="neck"></div>
-
-<div class="body">
-<div class="arms">🩷</div>
-<div class="top" id="top"></div>
-</div>
-
-<div class="skirt" id="skirt">👗</div>
-
-<div class="legs">
-<div class="leg"></div>
-<div class="leg"></div>
-</div>
-
-<div class="shoes" id="shoes">👠 👠</div>
-
-</div>
-
-<div id="decorations"></div>
-</div>
-
-<p id="message">💖 Welcome to the magical princess salon!</p>
-</div>
-
-<div class="panel">
-
-<h2>👗 ROYAL DRESS SHOP</h2>
-<div class="tray" id="dresses"></div>
-
-<h2>💇 BEAUTIFUL HAIR SALON</h2>
-<div class="tray" id="hairs"></div>
-
-<h2>💎 ROYAL ACCESSORIES</h2>
-<div class="tray" id="accessories"></div>
-
-<button onclick="clearDecorations()">🧹 Clear accessories</button>
-<button onclick="removeSelected()">❌ Remove selected</button>
-
-</div>
-
-<div class="panel">
-<h2>🎨 PRINCESS BEAUTY STUDIO</h2>
-
-<label>👸 Princess size</label>
-<input type="range" min="70" max="140" value="100"
-oninput="resizeGirl(this.value)">
-
-<label>👗 Dress size</label>
-<input type="range" min="45" max="110" value="83"
-oninput="resizeDress(this.value)">
-
-<label>💎 Accessory size</label>
-<input type="range" id="decoSize" min="20" max="90"
-value="38" oninput="resizeAccessory(this.value)">
-
-<label>🌸 Rosy cheeks</label>
-<input type="range" min="0" max="100" value="30"
-oninput="blush(this.value)">
-</div>
-
-<div class="panel">
-<h2>🌈 MAGICAL KINGDOM</h2>
-
-<button onclick="changeBG(0)">🌸 Pink Palace</button>
-<button onclick="changeBG(1)">❄️ Ice Castle</button>
-<button onclick="changeBG(2)">🌈 Rainbow Land</button>
-<button onclick="changeBG(3)">🌙 Dream Garden</button>
-<button onclick="changeBG(4)">🧜 Mermaid Ocean</button>
-<button onclick="pose()">💃 Princess Dance</button>
-</div>
-
-<div class="panel">
-<h2>⏱️ SPEED DRESS-UP CHALLENGE</h2>
-<div id="timer">20</div>
-<p>Add five accessories before time runs out!</p>
-<button onclick="startTimer()">🚀 START!</button>
-<p id="timerMessage"></p>
-</div>
-
-<div class="panel">
-<h2>🎵 DANCE CHALLENGE</h2>
-<p>Press the matching arrows!</p>
-
-<div class="tray">
-<button onclick="dance('⬆️')">⬆️</button>
-<button onclick="dance('⬅️')">⬅️</button>
-<button onclick="dance('⬇️')">⬇️</button>
-<button onclick="dance('➡️')">➡️</button>
-</div>
-
-<p id="rhythm">Press START!</p>
-<button onclick="startDance()">🎵 START DANCING</button>
-</div>
-
-<div class="panel">
-<h2>🏆 FASHION JUDGES</h2>
-<button onclick="judge()">👑 JUDGE MY PRINCESS!</button>
-<div id="result">Your royal runway awaits! 💖</div>
-</div>
-
+</section>
+<section id="shop" class="screen hidden"><div class="page-title"><div><div class="tag">Permanent wardrobe unlocks</div><h2>The boutique</h2><p>Spend earned coins and gems on new designs. New styles can appear in client requests.</p></div></div><div class="tabs" id="shopTabs"></div><div class="shop-grid" id="shopGrid"></div></section>
+<section id="upgrades" class="screen hidden"><div class="page-title"><div><div class="tag">Build your business</div><h2>Grow your salon</h2><p>Upgrade your space to attract customers with bigger briefs and larger payments.</p></div></div><div class="upgrade-grid" id="upgradeGrid"></div></section>
+<section id="album" class="screen hidden"><div class="page-title"><div><div class="tag">Your portfolio</div><h2>The lookbook</h2><p>Completed customer makeovers and saved free-studio designs.</p></div></div><div class="album-grid" id="albumGrid"></div></section>
+<button class="reset" id="resetGame">Reset all salon progress</button>
+</main>
+<div id="modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Makeover presentation"><div class="modal"><canvas id="modalCanvas" width="920" height="1120"></canvas><div class="modal-content" id="modalContent"></div></div></div>
+<div class="toast hidden" id="toast" role="status"></div>
 <script>
-let coins=100,gems=5,score=0;
-let count=0,selected=null,drag=null;
-let timerInterval=null,sequence=[],step=0;
-
+'use strict';
 const $=id=>document.getElementById(id);
-const character=$('character');
-const stage=$('stage');
-const deco=$('decorations');
-const skirt=$('skirt');
-
-const girls=[
-{
-name:'Ice Princess ❄️',
-hair:'#a8dafa',
-top:'linear-gradient(135deg,#e0f7ff,#8edaff,#ffffff)',
-dress:'linear-gradient(135deg,#b9edff,#79caff,#ffffff)',
-bang:'❄️',shoe:'👠'
-},
-{
-name:'Flower Princess 🌸',
-hair:'#713d2d',
-top:'linear-gradient(135deg,#ffd0e8,#ff83bd,#fff0fa)',
-dress:'linear-gradient(135deg,#ffb3d9,#ed77bd,#ffe4f5)',
-bang:'🌸',shoe:'👡'
-},
-{
-name:'Moon Princess 🌙',
-hair:'#49336e',
-top:'linear-gradient(135deg,#e0d3ff,#a98bff,#ffffff)',
-dress:'linear-gradient(135deg,#c9b3ff,#9875e9,#f4eaff)',
-bang:'🌙',shoe:'👠'
-},
-{
-name:'Fairy Princess 🧚',
-hair:'#d68ac7',
-top:'linear-gradient(135deg,#d5ffe5,#8be9b5,#ffffff)',
-dress:'linear-gradient(135deg,#b9f4d0,#79d9a9,#effff5)',
-bang:'🦋',shoe:'🩰'
-},
-{
-name:'Mermaid Princess 🧜',
-hair:'#21a9a7',
-top:'linear-gradient(135deg,#b9ffff,#57d5d5,#ffffff)',
-dress:'linear-gradient(135deg,#9af3ed,#45bdc8,#d4ffff)',
-bang:'🐚',shoe:'🧜'
-}
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const CATS=[
+ {id:'hair',label:'Hair',desc:'Cut, style & colour'},
+ {id:'dress',label:'Clothing',desc:'Tailored couture'},
+ {id:'makeup',label:'Makeup',desc:'Lips, eyes & blush'},
+ {id:'accessory',label:'Jewellery',desc:'Finishing touches'},
+ {id:'background',label:'Backdrop',desc:'Presentation setting'}
 ];
-
-const dressList=[
-'👗','👘','🥻','👰','💃','🩰','🎀',
-'🌺','🪷','✨','🧚','🧜','👑','💖'
+const THEMES=[
+ {id:'rose',name:'Rose',color:'#d68da0',dark:'#a44869',light:'#f9dce2',hair:'#533348',shine:'#966778',lip:'#b75170',shadow:'#c18b9c',bg:['#f1dce6','#f9f0e6','#be8492']},
+ {id:'ice',name:'Frost',color:'#a1bed8',dark:'#4d769e',light:'#e5f2fa',hair:'#c4cde4',shine:'#f0f3ff',lip:'#a76c91',shadow:'#829acb',bg:['#dce8f2','#f1f7fa','#8da9bb']},
+ {id:'moon',name:'Moonlight',color:'#a38aca',dark:'#5d437e',light:'#ece2fb',hair:'#392b58',shine:'#746499',lip:'#9d4d87',shadow:'#9385c3',bg:['#c9bcdd','#ebe5f4','#8874a8']},
+ {id:'garden',name:'Garden',color:'#9dbc9b',dark:'#4d806f',light:'#e9f3dd',hair:'#945d3b',shine:'#d4a575',lip:'#b56465',shadow:'#91b49a',bg:['#d8e8d8','#f1f5e5','#87a38b']},
+ {id:'ocean',name:'Pearl',color:'#76babc',dark:'#287d86',light:'#e0f5ef',hair:'#224d55',shine:'#6c9e9c',lip:'#bb6679',shadow:'#70adb3',bg:['#c4e7e4','#edf8f1','#6ca3a6']},
+ {id:'gold',name:'Champagne',color:'#d9b77b',dark:'#a3783c',light:'#fff0cf',hair:'#b78142',shine:'#eccc8d',lip:'#ac665b',shadow:'#c5a16b',bg:['#eddfcb','#fff6e3','#bb9368']},
+ {id:'ruby',name:'Ruby',color:'#bc586c',dark:'#812c49',light:'#f5c5cc',hair:'#6b2436',shine:'#bb6578',lip:'#9e3151',shadow:'#ce91a1',bg:['#efd1d7','#fae9e5','#aa6075']}
 ];
-
-const hairList=[
-'🎀','👑','🌸','🌺','💐','🦋',
-'✨','🌷','💗','🪻','🌼','🪷'
+const NAMES={
+ hair:['Soft waves','Silver bob','Midnight curls','Copper braid','Sleek ponytail','Golden updo','Ruby waves'],
+ dress:['Rose tea dress','Frost satin gown','Moonlight ball gown','Garden petal dress','Pearl mermaid gown','Champagne drape','Ruby velvet gown'],
+ makeup:['Rose petal','Frost shimmer','Violet dusk','Peach bloom','Pearl glow','Golden hour','Ruby velvet'],
+ accessory:['Rose ribbon','Crystal tiara','Amethyst pendant','Botanical crown','Pearl comb','Golden brooch','Ruby earrings'],
+ background:['Rose parlour','Winter ballroom','Moonlit gallery','Garden conservatory','Pearl coast','Golden atelier','Ruby theatre']
+};
+const CAT_COST={hair:55,dress:85,makeup:40,accessory:45,background:65};
+const ITEMS=CATS.flatMap(cat=>THEMES.map((theme,i)=>({id:cat.id+'-'+theme.id,cat:cat.id,theme:i,name:NAMES[cat.id][i],cost:i<2?0:i===5?3:i===6?5:CAT_COST[cat.id]+(i-2)*10,currency:i>=5?'gems':'coins'})));
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const themeOf=id=>THEMES[byId[id]?.theme??0];
+const CLIENTS=[
+ {name:'Princess Alba',occasion:'A winter gala',skin:'#f4caaa',skinShadow:'#d69280',eye:'#698aa7',brow:'#76556a',initial:1},
+ {name:'Princess Rosalie',occasion:'An afternoon tea party',skin:'#e6ae89',skinShadow:'#bd765f',eye:'#674c43',brow:'#533348',initial:0},
+ {name:'Princess Selene',occasion:'A moonlight concert',skin:'#bd805d',skinShadow:'#93543f',eye:'#53415f',brow:'#442d40',initial:2},
+ {name:'Princess Flora',occasion:'A garden reception',skin:'#f5d8bd',skinShadow:'#ce9b87',eye:'#667c62',brow:'#865437',initial:3},
+ {name:'Princess Marina',occasion:'A seaside celebration',skin:'#8e563c',skinShadow:'#633a2e',eye:'#765d47',brow:'#412e34',initial:4}
 ];
-
-const accessoryList=[
-'💎','🦋','🌸','👑','🎀','✨','💖',
-'🌈','🐱','🐰','🌻','🪄','⭐','🌷',
-'🦄','🫧','🪷','🐚'
+const ROOMS=[
+ {name:'Rosette Parlour',cost:0,rep:0,desc:'Your first salon. Three styling requests per customer, with a base payment of up to 120 coins.',palette:0},
+ {name:'Royal Suite',cost:180,rep:3,desc:'A private royal studio. Four requests per customer, higher payments and new presentation décor.',palette:2},
+ {name:'Palace Atelier',cost:420,rep:9,desc:'The kingdom’s premier salon. Five styling requests, the highest payouts and an exclusive studio.',palette:5}
 ];
-
-function update(){
- $('coins').textContent=coins;
- $('gems').textContent=gems;
- $('score').textContent=score;
+const SAVE_KEY='princess-fashion-world-career-v2';
+const initialIds=ITEMS.filter(i=>i.cost===0).map(i=>i.id);
+const freshLook=(client=0)=>({client,hair:null,dress:null,makeup:null,accessory:null,background:null,ax:null,ay:null,scale:100,angle:0});
+const starter=()=>({coins:100,gems:5,rep:0,level:0,day:1,dayDone:0,dayCoins:0,dayScores:[],served:0,owned:[...initialIds],album:[],client:null,look:null,phase:'styling',lastResult:null});
+let state;
+try{const stored=JSON.parse(localStorage.getItem(SAVE_KEY));state=stored&&Array.isArray(stored.owned)&&Array.isArray(stored.album)&&Array.isArray(stored.dayScores)&&Number.isFinite(stored.coins)&&Number.isFinite(stored.gems)&&Number.isFinite(stored.rep)&&ROOMS[stored.level]?stored:starter()}catch(e){state=starter()}
+let page='career',category='hair',shopCategory='all',creativeLook=freshLook(1),before=false,toastTimer,dragging=false,storageWarned=false;
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+function newCustomer(){
+ const possible=CLIENTS.map((_,i)=>i).filter(i=>i!==state.client?.index);
+ const index=state.served===0?0:pick(possible);
+ const owned=ITEMS.filter(i=>state.owned.includes(i.id));
+ const availableThemes=THEMES.map((_,i)=>i).filter(i=>owned.filter(it=>it.theme===i).length>=2);
+ const theme=state.served===0?1:pick(availableThemes);
+ const count=3+state.level;
+ const wanted=['dress','hair','makeup','accessory','background'];
+ if(count<5){const other=['hair','makeup','accessory','background'].sort(()=>Math.random()-.5);wanted.splice(1,4,...other.slice(0,count-1))}
+ const req=wanted.slice(0,count).map(cat=>{const arr=owned.filter(it=>it.cat===cat);return (arr.find(it=>it.theme===theme)||pick(arr)).id});
+ state.client={index,theme,req,level:state.level};state.look=freshLook(index);state.phase='styling';state.lastResult=null;
 }
-
-function say(t){
- $('message').textContent=t;
-}
-
-function setGirl(n){
- let g=girls[n];
-
- $('hair').style.background=
- `linear-gradient(90deg,${g.hair},#fff5,${g.hair})`;
-
- $('top').style.background=g.top;
- skirt.style.background=g.dress;
- $('bangs').textContent=g.bang;
- $('shoes').textContent=g.shoe+' '+g.shoe;
-
- say('💖 '+g.name+' is ready for her royal makeover!');
-}
-
-girls.forEach((g,i)=>{
- let b=document.createElement('button');
- b.textContent=g.name;
- b.onclick=()=>setGirl(i);
- $('girls').appendChild(b);
-});
-
-function makeShop(id,list,action){
- list.forEach((emoji,i)=>{
-  let b=document.createElement('button');
-  b.className='item';
-  b.textContent=emoji;
-  b.onclick=()=>action(emoji,i);
-  $(id).appendChild(b);
+if(!state.client||!state.look)newCustomer();
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){if(!storageWarned){storageWarned=true;notify('Browser storage is unavailable. Progress may not survive a reload.')}}}
+function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+function currentLook(){return page==='creative'?creativeLook:state.look}
+function allowed(item){return page==='creative'||state.owned.includes(item.id)}
+function currentTheme(look,cat){return themeOf(look[cat])}
+function matched(look=state.look){return state.client.req.filter(id=>look[byId[id].cat]===id)}
+function ratio(){return matched().length/state.client.req.length}
+function fmtPrice(i){return i.cost+' '+i.currency}
+function updateStats(){$('coins').textContent=state.coins;$('gems').textContent=state.gems;$('rep').textContent=state.rep;$('dayLabel').textContent='DAY '+state.day+'  /  '+ROOMS[state.level].name.toUpperCase()}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function commit(){save();updateStats()}
+// All illustrations are drawn from separate, recolourable canvas layers.
+// They stay sharp at any resolution and require no external image assets.
+function path(ctx,d,fill,stroke=null,w=1){const p=new Path2D(d);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(p)}}
+function ellipse(ctx,x,y,rx,ry,fill,stroke=null,w=1){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
+function grad(ctx,x1,y1,x2,y2,stops){const g=ctx.createLinearGradient(x1,y1,x2,y2);stops.forEach(([n,c])=>g.addColorStop(n,c));return g}
+function line(ctx,x1,y1,x2,y2,color,w=1){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function sparkle(ctx,x,y,r,color){path(ctx,`M${x} ${y-r} Q${x+1} ${y-1} ${x+r} ${y} Q${x+1} ${y+1} ${x} ${y+r} Q${x-1} ${y+1} ${x-r} ${y} Q${x-1} ${y-1} ${x} ${y-r}Z`,color)}
+function flower(ctx,x,y,r,col,center){for(let j=0;j<6;j++){let a=j*Math.PI/3;ellipse(ctx,x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.52,r*.52,col)}ellipse(ctx,x,y,r*.34,r*.34,center)}
+function drawBackground(ctx,t,room=0){
+ const [a,b,c]=t.bg;
+ ctx.fillStyle=grad(ctx,0,0,0,560,[[0,a],[.65,b],[1,a]]);ctx.fillRect(0,0,460,560);
+ // wall panels and carved arch
+ for(const x of [15,365]){
+  path(ctx,`M${x} 415V110 Q${x} 58 ${x+40} 58 Q${x+80} 58 ${x+80} 110V415Z`,b,c,1.2);
+  path(ctx,`M${x+8} 405V113Q${x+8} 69 ${x+40} 67Q${x+72} 69 ${x+72} 113V405Z`,null,c,.65);
+ }
+ path(ctx,'M104 426V161 C104 78 161 36 230 36 C299 36 356 78 356 161V426Z',grad(ctx,100,36,345,426,[[0,b],[1,a]]),c,2);
+ path(ctx,'M115 422V161 C115 86 169 49 230 49 C291 49 345 86 345 161V422Z',null,'#fffdf4ad',2);
+ ctx.save();ctx.globalAlpha=.54;
+ ellipse(ctx,230,155,91,91,b,c,.65);ellipse(ctx,230,155,83,83,null,c,.8);
+ for(let n=0;n<12;n++){const o=n*Math.PI/6;line(ctx,230+Math.cos(o)*74,155+Math.sin(o)*74,230+Math.cos(o)*82,155+Math.sin(o)*82,c,1)}
+ ctx.restore();
+ // curtains
+ const curtain=grad(ctx,0,0,95,0,[[0,c],[.3,a],[.6,c],[1,a]]);
+ path(ctx,'M0 0H94 C90 73 63 144 30 182 C49 246 51 340 38 424H0Z',curtain);
+ path(ctx,'M460 0H366 C370 73 397 144 430 182 C411 246 409 340 422 424H460Z',grad(ctx,365,0,460,0,[[0,a],[.5,c],[1,a]]));
+ for(const k of [13,28,43,58]){path(ctx,`M${k} 0 C${k-6} 95 ${k-16} 146 26 179 C${k+4} 264 ${k+4} 356 ${k} 420`,null,'#ffffff55',1.6);path(ctx,`M${460-k} 0 C${466-k} 95 ${476-k} 146 434 179 C${456-k} 264 ${456-k} 356 ${460-k} 420`,null,'#ffffff55',1.6)}
+ path(ctx,'M4 176 Q27 191 47 175 M413 175 Q433 191 456 176',null,'#c0a16d',5);
+ // floor
+ ctx.fillStyle=grad(ctx,0,430,0,560,[[0,'#e2c6c2'],[1,b]]);ctx.fillRect(0,428,460,132);
+ line(ctx,0,429,460,429,c,2);
+ for(let x=-400;x<=850;x+=100)line(ctx,230+(x-230)*.12,429,x,560,'#ad8e953d',1);
+ for(let y of [446,475,520])line(ctx,0,y,460,y,'#ad8e9540',1);
+ ellipse(ctx,230,515,149,31,'#8b667619');ellipse(ctx,230,511,112,22,'#fffaf09e',c,.6);
+ if(room>0){
+  // gilded lamps
+  [75,385].forEach(x=>{line(ctx,x,255,x,384,'#a98b59',2);ellipse(ctx,x,386,13,2,'#ad935e');path(ctx,`M${x-19} 254L${x-11} 226H${x+11}L${x+19} 254Z`,'#fff3d7','#bd9c6c',1);ellipse(ctx,x,255,19,3,'#dbbc7d')});
+ }
+ if(room===2){for(let j=0;j<5;j++)ellipse(ctx,230+(j-2)*16,20+Math.abs(j-2)*6,6,10,'#ffe9a6','#b99d72',.7)}
+ // small decorative bouquet
+ [62,398].forEach((x,side)=>{path(ctx,`M${x-15} 400Q${x-21} 439 ${x} 446Q${x+21} 439 ${x+15} 400Z`,b,c,1);
+ for(let j=0;j<5;j++){const px=x+(j-2)*8,py=373-Math.sin(j*1.6)*13;line(ctx,x,406,px,py,'#718d79',1.5);flower(ctx,px,py,6,j%2?t.light:t.color,'#c9ac6a')}
  });
 }
-
-makeShop('dresses',dressList,(emoji,i)=>{
- skirt.textContent=emoji;
-
- skirt.style.background=[
- '#ff9bcf','#b8dfff','#d4a9ff',
- '#ffe0a5','#b9f2e5'
- ][i%5];
-
- score+=5;
- update();
- say('👗 A BEAUTIFUL ROYAL GOWN!');
-});
-
-makeShop('hairs',hairList,(emoji,i)=>{
- $('bangs').textContent=emoji;
-
- let colors=[
- '#713d2d','#d8a15b','#b77bbd',
- '#a75a4b','#e68dbb','#52aeb4'
- ];
-
- $('hair').style.background=
- `linear-gradient(90deg,${colors[i%6]},#fff7,${colors[i%6]})`;
-
- score+=5;
- update();
- say('💇 GORGEOUS NEW HAIRSTYLE!');
-});
-
-makeShop('accessories',accessoryList,emoji=>{
- addAccessory(emoji);
-});
-
-function addAccessory(emoji){
- let el=document.createElement('div');
-
- el.className='sticker';
- el.textContent=emoji;
- el.style.fontSize=$('decoSize').value+'px';
- el.style.left='50%';
- el.style.top='50%';
-
- deco.appendChild(el);
- selectSticker(el);
-
- count++;
- coins+=5;
- score+=10;
- update();
-
- say('✨ ROYAL ACCESSORY ADDED! +10 POINTS!');
-}
-
-function selectSticker(el){
- if(selected)selected.classList.remove('selected');
-
- selected=el;
- el.classList.add('selected');
-
- $('decoSize').value=parseFloat(el.style.fontSize)||38;
-}
-
-function moveSticker(e){
- if(!drag)return;
-
- const r=stage.getBoundingClientRect();
-
- drag.style.left=Math.max(3,Math.min(97,
- (e.clientX-r.left)/r.width*100))+'%';
-
- drag.style.top=Math.max(3,Math.min(97,
- (e.clientY-r.top)/r.height*100))+'%';
-}
-
-deco.addEventListener('pointerdown',e=>{
- const el=e.target.closest('.sticker');
- if(!el)return;
-
- e.preventDefault();
- selectSticker(el);
- drag=el;
-});
-
-document.addEventListener('pointermove',moveSticker);
-document.addEventListener('pointerup',()=>drag=null);
-
-function clearDecorations(){
- deco.innerHTML='';
- selected=null;
- count=0;
- say('🧹 Accessories cleared!');
-}
-
-function removeSelected(){
- if(!selected)return;
-
- selected.remove();
- selected=null;
- count=Math.max(0,count-1);
-}
-
-function resizeGirl(v){
- character.style.scale=Number(v)/100;
-}
-
-function resizeDress(v){
- skirt.style.fontSize=v+'px';
- skirt.style.width=(Number(v)*1.7)+'px';
- skirt.style.height=(Number(v)*1.3)+'px';
-}
-
-function resizeAccessory(v){
- if(selected)selected.style.fontSize=v+'px';
-}
-
-function blush(v){
- document.querySelectorAll('.blush').forEach(el=>{
-  el.style.opacity=v/100;
- });
-}
-
-const bgs=[
- 'linear-gradient(#bfe6ff,#fff0fa)',
- 'linear-gradient(#c9f2ff,#b6baff)',
- 'linear-gradient(#ffe0a5,#ff9bd2)',
- 'linear-gradient(#d8c6ff,#c5ffe9)',
- 'linear-gradient(#73dfe7,#c5aaff,#ffe2fa)'
-];
-
-function changeBG(n){
- stage.style.background=bgs[n];
-}
-
-function pose(){
- character.style.animation='dance .8s ease-in-out 3';
-
- setTimeout(()=>{
-  character.style.animation='';
- },2500);
-
- score+=5;
- update();
- say('💃 SHE IS A FASHION QUEEN!');
-}
-
-function judge(){
- let rating=count*10+score/5;
-
- let title=rating>100?
- '👑 ULTIMATE FASHION QUEEN!!!':
- rating>50?
- '🏆 PRINCESS SUPERSTAR!!!':
- '🌸 BEAUTIFUL RISING STAR!';
-
- $('result').textContent=
- title+' Score: '+Math.round(rating);
-
- coins+=20;
- gems++;
- score+=10;
- update();
-}
-
-function startTimer(){
- clearInterval(timerInterval);
-
- let time=20;
- $('timer').textContent=time;
- $('timerMessage').textContent='GO GO GO! 💖';
-
- let startCount=count;
-
- timerInterval=setInterval(()=>{
-  time--;
-  $('timer').textContent=time;
-
-  if(time<=0){
-   clearInterval(timerInterval);
-
-   if(count-startCount>=5){
-    $('timerMessage').textContent=
-    '🎉 YOU WIN! +50 COINS!';
-
-    coins+=50;
-    gems++;
-    score+=50;
-   }else{
-    $('timerMessage').textContent=
-    '⏰ TIME UP! TRY AGAIN!';
-   }
-
-   update();
-  }
- },1000);
-}
-
-const arrows=['⬆️','⬇️','⬅️','➡️'];
-
-function startDance(){
- sequence=Array.from(
- {length:8},
- ()=>arrows[Math.floor(Math.random()*4)]
- );
-
- step=0;
- showDance();
-}
-
-function showDance(){
- if(step>=sequence.length){
-  $('rhythm').textContent=
-  '🏆 PERFECT DANCING! +80 COINS!';
-
-  coins+=80;
-  gems+=2;
-  score+=80;
-
-  sequence=[];
-  update();
+function drawHair(ctx,i,client,front){
+ const natural=i<0;
+ if(natural)i=[1,0,2,3,4][CLIENTS.indexOf(client)]??0;
+ const t=THEMES[i],base=natural?client.brow:t.hair,shine=natural?['#a68794','#a2776d','#907493','#c29179','#826c77'][CLIENTS.indexOf(client)]||'#ad8a78':t.shine;
+ const g=grad(ctx,165,80,295,245,[[0,base],[.35,shine],[.65,base],[1,base]]);
+ if(!front){
+  if(i===1)path(ctx,'M168 129 C160 74 184 53 231 55 C278 51 302 82 296 142 L300 204 Q279 229 256 212 L203 212 Q173 232 161 205Z',g,base,1.5);
+  else if(i===5){ellipse(ctx,231,62,35,29,g,base,1.5);path(ctx,'M169 136Q158 63 230 61Q298 62 293 137L283 180H177Z',g,base,1.5)}
+  else if(i===4){path(ctx,'M264 91Q325 77 313 156Q327 213 285 271Q305 216 276 180Z',g,base,1.5);path(ctx,'M168 135Q157 59 232 59Q302 60 291 140L278 180H180Z',g,base,1.5)}
+  else if(i===3){path(ctx,'M172 123Q155 57 230 58Q294 54 296 133L287 220Q269 263 249 269L186 252Q145 215 172 123Z',g,base,1.5)}
+  else {path(ctx,'M168 125C152 75 185 52 230 56C282 48 310 89 298 135 C299 178 313 191 305 227 Q320 260 284 274 Q260 289 244 250L216 248Q186 288 154 267Q141 245 154 222C142 186 168 156 168 125Z',g,base,1.5);
+  if(i===2){for(let j=0;j<5;j++){ellipse(ctx,167+(j%2)*-6,159+j*20,16,20,g,base,.9);ellipse(ctx,293+(j%2)*6,159+j*20,16,20,g,base,.9)}}}
   return;
  }
-
- $('rhythm').textContent=
- 'DANCE NOW: '+sequence[step];
+ if(i===1){path(ctx,'M174 122Q164 72 204 60Q247 46 279 73Q302 91 288 143L276 116Q264 102 248 83Q228 111 174 122Z',g,base,1.2);path(ctx,'M171 112Q168 151 177 180L183 142L185 113Z',g,base,1)}
+ else if(i===5||i===4){path(ctx,'M174 129Q157 72 214 60Q267 49 290 96Q291 119 280 137Q265 112 251 85Q232 110 174 129Z',g,base,1.2);path(ctx,'M184 110Q180 127 179 155Q165 138 170 117Z',g,base,.8)}
+ else {path(ctx,'M169 127C159 78 191 59 223 58C266 49 298 78 290 128Q269 103 250 84Q224 116 176 128L176 159Q153 149 169 127Z',g,base,1.2);path(ctx,'M283 117 Q297 146 282 180 Q288 198 279 216 Q267 195 273 172 L278 126Z',g,base,.9);
+ if(i===3){for(let j=0;j<7;j++){ellipse(ctx,282+(j%2?4:-4),185+j*12,13-j*.6,10,g,base,.7)}path(ctx,'M278 257L292 257L289 275L281 267Z',t.color,t.dark,.8)}
+ }
+ // Soft, curved gloss bands make the hair feel like painted doll hair.
+ ctx.save();ctx.globalAlpha=.58;
+ path(ctx,'M181 95Q195 71 221 70 M189 98Q211 77 234 68 M260 71Q283 81 286 100',null,shine,3);
+ ctx.globalAlpha=.23;
+ path(ctx,'M187 89Q207 67 226 65 M253 68Q272 74 281 87',null,'#fff8f0',2.2);
+ ctx.restore();
 }
-
-function dance(key){
- if(!sequence.length)return;
-
- if(sequence[step]===key){
-  step++;
-  score+=10;
-  coins+=5;
-
-  showDance();
-  update();
- }else{
-  $('rhythm').textContent='OOPS! TRY AGAIN! 😆';
+function drawBody(ctx,look){
+ const cl=CLIENTS[look.client]||CLIENTS[0],h=look.hair?byId[look.hair].theme:-1,t=look.dress?themeOf(look.dress):{color:'#ddd1ca',dark:'#a18b85',light:'#f5ece7'},m=look.makeup?themeOf(look.makeup):null;
+ const skin=grad(ctx,170,112,285,245,[[0,cl.skin],[.65,cl.skin],[1,cl.skinShadow]]);
+ // Chibi proportions: the head and hair are one larger, rounded layer.
+ ctx.save();ctx.translate(230,220);ctx.scale(1.16,1.12);ctx.translate(-230,-195);
+ drawHair(ctx,h,cl,false);ctx.restore();
+ // The original clothes remain modular, with a slightly shorter doll body.
+ ctx.save();ctx.translate(230,225);ctx.scale(.90,.925);ctx.translate(-230,-200);
+ // legs & shoes
+ path(ctx,'M204 329Q197 368 204 409Q203 446 209 484L225 486Q229 446 226 410L231 339Z',skin,cl.skinShadow,.9);
+ path(ctx,'M229 339L234 410Q231 446 235 486L251 484Q257 446 256 409Q263 368 256 329Z',skin,cl.skinShadow,.9);
+ const shoe=grad(ctx,208,470,253,510,[[0,t.light],[.4,t.color],[1,t.dark]]);
+ path(ctx,'M209 479 Q217 484 226 480L227 496Q221 505 199 502Q192 494 209 479Z',shoe,t.dark,1);
+ path(ctx,'M234 480Q244 484 251 479Q268 494 261 502Q239 505 233 496Z',shoe,t.dark,1);
+ path(ctx,'M200 497Q212 501 225 496 M236 496Q247 501 260 497',null,'#ffffff80',1);
+ // neck, arms and shoulders
+ path(ctx,'M214 177L212 199Q199 204 188 211L190 241L270 241L272 211Q258 202 248 199L246 177Z',skin,cl.skinShadow,1);
+ path(ctx,'M191 210Q180 210 175 225Q169 257 162 285L157 308Q151 319 155 328Q159 335 166 330Q170 326 169 319Q175 319 175 313L173 305Q189 275 196 245Z',skin,cl.skinShadow,1);
+ path(ctx,'M269 210Q280 210 285 225Q291 257 298 285L303 308Q309 319 305 328Q301 335 294 330Q290 326 291 319Q285 319 285 313L287 305Q271 275 264 245Z',skin,cl.skinShadow,1);
+ line(ctx,162,317,160,328,cl.skinShadow,.8);line(ctx,298,317,300,328,cl.skinShadow,.8);
+ // dress construction: silhouette, panels, stitched highlights
+ const i=look.dress?byId[look.dress].theme:-1;
+ const satin=grad(ctx,146,211,310,465,[[0,t.dark],[.21,t.color],[.43,t.light],[.61,t.color],[1,t.dark]]);
+ const skirt= i===4?'M200 275Q204 325 200 369Q195 421 168 470Q229 495 292 470Q267 418 260 369Q256 325 260 275Z':
+ i===0?'M200 275Q181 302 171 323Q165 339 157 350Q230 375 303 350Q295 339 289 323Q279 302 260 275Z':
+ i===3?'M200 275Q186 300 169 320Q153 337 153 350Q176 365 198 352Q230 375 261 352Q285 365 307 350Q304 337 291 320Q274 300 260 275Z':
+ i===2||i===6?'M200 275C173 314 152 375 112 466Q230 505 348 466C306 374 287 314 260 275Z':
+ i===-1?'M200 275Q191 305 184 329L178 345Q230 359 282 345L276 329Q269 305 260 275Z':
+ 'M200 275C181 332 175 396 147 468Q230 486 313 468C285 396 279 332 260 275Z';
+ path(ctx,skirt,satin,t.dark,1.6);
+ ctx.save();ctx.clip(new Path2D(skirt));
+ for(let j=0;j<8;j++){
+  const k=j-3.5,bottom=(i===-1?14:i===0?24:i===4?19:33)*k;
+  path(ctx,`M${230+k*6} 282 Q${230+k*11} 353 ${230+bottom} 494 L${236+bottom} 494 Q${234+k*13} 352 ${233+k*6} 282Z`,j%2?'#fffaf42e':'#38284315');
+ }
+ if(i===2||i===1||i===5||i===6){for(let j=0;j<32;j++){let x=125+(j*37)%210,y=335+(j*47)%148;sparkle(ctx,x,y,j%3===0?3:1.5,t.light+'bb')}}
+ if(i===3){for(let j=0;j<14;j++){flower(ctx,166+(j*31)%128,301+(j*19)%52,4,t.light,t.dark)}}
+ ctx.restore();
+ path(ctx,skirt,null,t.dark,1.3);
+ const bodice='M191 210Q201 210 212 222Q230 237 248 222Q259 210 269 210L264 252L260 275Q230 286 200 275L196 252Z';
+ path(ctx,bodice,satin,t.dark,1.4);
+ if(i===0||i===3){ellipse(ctx,185,219,12,14,t.color,t.dark,1);ellipse(ctx,275,219,12,14,t.color,t.dark,1)}
+ else if(i===1||i===2||i===6){path(ctx,'M195 213Q207 226 230 235Q253 226 265 213 M200 274Q230 281 260 274',null,t.light,3)}
+ else {path(ctx,'M191 213Q229 244 260 263 M270 213Q241 245 200 265',null,t.light,2)}
+ path(ctx,'M200 274Q230 282 260 274L262 281Q230 291 198 281Z',t.dark,null);
+ ellipse(ctx,232,280,4,4,t.light,'#b08a6c',.8);
+ ctx.restore();
+ // Face layer shares exactly the same transform as the rear hair.
+ ctx.save();ctx.translate(230,220);ctx.scale(1.16,1.12);ctx.translate(-230,-195);
+ ellipse(ctx,177,149,9,11,cl.skin,cl.skinShadow,.9);
+ ellipse(ctx,283,149,9,11,cl.skin,cl.skinShadow,.9);
+ const face=grad(ctx,180,88,276,204,[[0,cl.skin],[.78,cl.skin],[1,cl.skinShadow]]);
+ path(ctx,'M177 123 C176 94 198 77 230 77 C262 77 284 94 283 123 L282 155 C280 179 258 198 230 200 C202 198 180 179 178 155Z',face,cl.skinShadow,1.1);
+ drawHair(ctx,h,cl,true);
+ // Blushed cheeks, softly feathered rather than hard circles.
+ for(const x of [188,272]){
+  const blush=ctx.createRadialGradient(x,166,1,x,166,12);
+  blush.addColorStop(0,m?m.lip+'91':'#e6848c85');blush.addColorStop(1,'#ed8ca000');
+  ellipse(ctx,x,166,12,8,blush);
+  ellipse(ctx,x-3,165,1.1,.9,'#fff4eaa0');ellipse(ctx,x+2,166,.9,.8,'#fff4ea70');
+ }
+ // Rounded brows and large, bright storybook eyes.
+ const variant=CLIENTS.indexOf(cl),eyeH=[15,16,15,16,14.5][variant]||15,eyec=141;
+ path(ctx,'M188 122Q200 115 211 121 M249 121Q260 115 272 122',null,cl.brow,2);
+ for(const x of [201,259]){
+  const left=x<230,outer=left?-1:1;
+  if(m){
+   ellipse(ctx,x,137,17,11,m.shadow+'65');
+   path(ctx,`M${x-15} 136 Q${x} 120 ${x+15} 136`,null,m.shadow,2.8);
+  }
+  const eye=`M${x-15} ${eyec} C${x-14} ${eyec-eyeH} ${x+11} ${eyec-eyeH-2} ${x+15} ${eyec} C${x+13} ${eyec+11} ${x-12} ${eyec+12} ${x-15} ${eyec}Z`;
+  path(ctx,eye,'#fffdf9','#644453',1);
+  ctx.save();ctx.clip(new Path2D(eye));
+  const iris=grad(ctx,x,eyec-12,x,eyec+12,[[0,'#35283b'],[.45,cl.eye],[1,cl.eye]]);
+  ellipse(ctx,x,eyec-.8,10.6,12,iris,'#543a4a',.7);
+  ellipse(ctx,x,eyec-1.8,6.5,8.4,'#302337');
+  // Lower iris glow and two clear reflections.
+  path(ctx,`M${x-7} ${eyec+5}Q${x} ${eyec+12} ${x+7} ${eyec+5}`,null,'#fff5ea66',1.6);
+  ellipse(ctx,x-3.6,eyec-6.0,4.2,4.7,'#fffdf9');
+  ellipse(ctx,x+4.4,eyec+3.2,2.2,2.2,'#fffdfa');
+  ellipse(ctx,x-1,eyec+7,.8,.8,'#fff8dd');
+  ctx.restore();
+  path(ctx,`M${x-15} ${eyec} C${x-14} ${eyec-eyeH} ${x+11} ${eyec-eyeH-2} ${x+15} ${eyec}`,null,'#493041',2.3);
+  path(ctx,`M${x+outer*12} ${eyec-5}Q${x+outer*17} ${eyec-7} ${x+outer*18} ${eyec-13} M${x+outer*9} ${eyec-9}Q${x+outer*13} ${eyec-12} ${x+outer*13} ${eyec-16}`,null,'#493041',1.7);
+ }
+ // Tiny button nose and a relaxed, friendly smile.
+ path(ctx,'M230 156Q227 160 230 162',null,cl.skinShadow,1.0);
+ ellipse(ctx,230,159,1.2,.8,'#fff3df69');
+ const lip=m?m.lip:'#ad646d';
+ path(ctx,'M220 175Q225 177 230 175Q235 177 240 175Q235 184 230 184Q225 184 220 175Z',lip,'#9c5865',.55);
+ path(ctx,'M223 176.8 Q230 179 237 176.8 Q230 180.5 223 176.8Z','#fff8f2');
+ path(ctx,'M227 183Q230 184 233 183',null,'#f4b3b5',.7);
+ // A few individual freckles give each princess extra personality.
+ if(variant===1||variant===3){for(let j=0;j<3;j++){ellipse(ctx,211+j*3.2,162+(j%2)*1.7,.7,.7,'#a06a6680');ellipse(ctx,249-j*3.2,162+(j%2)*1.7,.7,.7,'#a06a6680')}}
+ if(m&&byId[look.makeup].theme===1){sparkle(ctx,184,155,2.1,'#fff9ed');sparkle(ctx,276,155,2.1,'#fff9ed')}
+ ctx.restore();
+}
+function defaultAccessory(id){
+ const i=byId[id]?.theme??0,original=[{x:272,y:100},{x:230,y:68},{x:230,y:204},{x:230,y:83},{x:273,y:103},{x:248,y:247},{x:230,y:155}][i];
+ const body=i===2||i===5;
+ return {x:230+(original.x-230)*(body ? .90 : 1.16),y:body?225+(original.y-200)*.925:220+(original.y-195)*1.12};
+}
+function drawAccessoryShape(ctx,i){
+ const t=THEMES[i],g=grad(ctx,-28,-22,28,24,[[0,t.light],[.4,t.color],[1,t.dark]]);
+ if(i===0){path(ctx,'M-4 -4Q-29 -24 -30 -6Q-29 11 -4 5Q-15 12 -20 27L-6 22L1 6Q16 15 20 27L25 16L6 4Q31 13 30 -6Q30 -24 4 -4Z',g,t.dark,1.3);ellipse(ctx,0,0,6,7,t.dark,t.light,1.2)}
+ if(i===1){path(ctx,'M-34 10L-30 -11L-17 -1L-8 -18L0 -4L8 -18L17 -1L30 -11L34 10Q0 22 -34 10Z','#d9c492','#997f50',1.2);path(ctx,'M-31 9Q0 18 31 9',null,'#fff4cd',2.5);for(let j of [-24,-12,0,12,24]){ellipse(ctx,j,j===0?1:6,3.3,4.2,t.dark,t.light,.7)}}
+ if(i===2){path(ctx,'M-33 -18Q0 25 33 -18',null,'#bba171',2);path(ctx,'M0 -1L10 10L0 24L-10 10Z',g,'#c6a575',1.5);path(ctx,'M0 0L0 23M-10 10H10',null,t.light,1)}
+ if(i===3){path(ctx,'M-34 5Q0 -22 34 5',null,t.dark,4);for(let j=0;j<6;j++){let x=-29+j*12,y=-11+Math.abs(j-2.5)*5;flower(ctx,x,y,7,j%2?t.color:t.light,'#b48b56')}}
+ if(i===4){path(ctx,'M-25 4Q0 -18 25 4L20 12Q0 -3 -20 12Z','#c8ad78','#ad8a55',1);for(let j=0;j<5;j++){ellipse(ctx,-20+j*10,-3+Math.abs(j-2)*2,5,5,'#fff4e4',t.dark,.6)}}
+ if(i===5){for(let j=0;j<8;j++){let a=j*Math.PI/4;ellipse(ctx,Math.cos(a)*13,Math.sin(a)*13,8,8,g,t.dark,.7)}ellipse(ctx,0,0,7,7,'#d7a84b','#fff0d1',1);sparkle(ctx,-2,-2,4,'#fff')}
+ if(i===6){[-48,48].forEach(x=>{ellipse(ctx,x,-5,4,5,'#d1ad65');path(ctx,`M${x} 0L${x+7} 12L${x} 23L${x-7} 12Z`,g,'#d2ad65',1.2);sparkle(ctx,x-1,10,3,t.light)})}
+}
+function drawLook(canvas,look,room=state.level){
+ const ctx=canvas.getContext('2d');ctx.save();ctx.setTransform(canvas.width/460,0,0,canvas.height/560,0,0);ctx.clearRect(0,0,460,560);
+ drawBackground(ctx,look.background?themeOf(look.background):THEMES[ROOMS[room].palette],room);
+ drawBody(ctx,look);
+ if(look.accessory){let a=defaultAccessory(look.accessory);ctx.save();ctx.translate(look.ax??a.x,look.ay??a.y);ctx.rotate((look.angle||0)*Math.PI/180);const k=(look.scale||100)/100*(byId[look.accessory].theme===6?1.16:1);ctx.scale(k,k);drawAccessoryShape(ctx,byId[look.accessory].theme);ctx.restore()}
+ ctx.restore();
+}
+function drawThumb(canvas,item,clientIndex=0){
+ const ctx=canvas.getContext('2d'),size=canvas.width;ctx.clearRect(0,0,size,size);
+ const t=THEMES[item.theme];ctx.fillStyle=grad(ctx,0,0,size,size,[[0,t.light],[1,'#fffaf7']]);ctx.fillRect(0,0,size,size);
+ if(item.cat==='accessory'){ctx.save();ctx.translate(size*.5,size*.47);ctx.scale(size/95,size/95);drawAccessoryShape(ctx,item.theme);ctx.restore();return}
+ const temp=document.createElement('canvas');temp.width=460;temp.height=560;const l=freshLook(clientIndex);l[item.cat]=item.id;
+ if(item.cat==='background'){drawBackground(temp.getContext('2d'),t,0);ctx.drawImage(temp,0,30,460,460,0,0,size,size);return}
+ const tc=temp.getContext('2d');drawBody(tc,l);
+ const crop=item.cat==='hair'?[119,39,222,222]:item.cat==='makeup'?[151,88,158,158]:[108,225,244,269];
+ ctx.drawImage(temp,...crop,0,0,size,size);
+}
+function canvasEl(w=180,h=w){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function drawStage(){const l=currentLook();drawLook($('stage'),before?freshLook(l.client):l);$('previewLabel').textContent=before?'Before makeover':'Live preview';$('beforeBtn').textContent=before?'Show after':'Compare before'}
+function renderBrief(){
+ const b=$('brief');
+ if(page==='creative'){
+  b.innerHTML='<div class="tag">Creative mode</div><h3 style="font-size:25px">Your own vision</h3><p class="quote">Experiment with every design in the collection. Free studio does not spend currency or earn career rewards.</p><div class="free-options"><label for="creativeClient">Choose your model</label><select id="creativeClient">'+CLIENTS.map((cl,i)=>'<option value="'+i+'">'+cl.name+'</option>').join('')+'</select></div><p class="tip-box">Save your favourite designs to the lookbook and download a picture.</p>';
+  $('creativeClient').value=creativeLook.client;$('creativeClient').onchange=e=>{creativeLook.client=+e.target.value;drawStage();renderItems()};
+  return
+ }
+ const client=state.client,cl=CLIENTS[client.index],target=THEMES[client.theme],done=matched().length;
+ b.innerHTML='<div class="tag">Client consultation</div><div class="brief-body"><div><div class="client"><canvas class="portrait" id="clientPortrait" width="136" height="152"></canvas><div><h3>'+cl.name+'</h3><small>'+cl.occasion+'</small></div></div><p class="quote">“I’m getting ready for '+cl.occasion.toLowerCase()+'. I would love a '+target.name.toLowerCase()+'-inspired look. Could you use these specific designs?”</p></div><div><div class="match-head"><span>Client requests</span><span>'+done+' / '+client.req.length+'</span></div><div class="progress"><div style="width:'+ratio()*100+'%"></div></div><div class="requirements">'+client.req.map(id=>{let it=byId[id],ok=state.look[it.cat]===id;return '<div class="requirement '+(ok?'ok':'')+'"><div class="check">'+(ok?'✓':'')+'</div><div><strong>'+it.name+'</strong><small>'+CATS.find(c=>c.id===it.cat).label+'</small></div></div>'}).join('')+'</div></div></div><div class="tip-box">Matching the requested designs earns a higher payment. You can add your own touches in the other categories.</div>';
+ const tmp=canvasEl(460,560);drawBody(tmp.getContext('2d'),freshLook(client.index));const portrait=$('clientPortrait'),ctx=portrait.getContext('2d');ctx.fillStyle=target.light;ctx.fillRect(0,0,136,152);ctx.drawImage(tmp,119,39,222,248,0,0,136,152)
+}
+function renderTabs(){
+ $('categoryTabs').innerHTML=CATS.map(c=>'<button data-category="'+c.id+'" class="'+(category===c.id?'active':'')+'">'+c.label+'</button>').join('');
+ $('categoryTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{category=b.dataset.category;renderTabs();renderItems()})
+}
+function buyItem(item,equip=false){
+ if(state.owned.includes(item.id))return true;
+ if(state[item.currency]<item.cost){notify('Not enough '+item.currency+'. Complete more appointments to earn rewards.');return false}
+ state[item.currency]-=item.cost;state.owned.push(item.id);commit();notify(item.name+' unlocked permanently.');
+ if(equip)chooseItem(item);return true
+}
+function chooseItem(item){
+ if(page==='career'&&state.phase!=='styling')return;
+ const look=currentLook();
+ if(!allowed(item)){if(!buyItem(item))return;}
+ look[item.cat]=look[item.cat]===item.id?null:item.id;
+ if(item.cat==='accessory'){look.ax=null;look.ay=null;look.scale=100;look.angle=0}
+ before=false;if(page==='career')save();drawStage();renderBrief();renderItems();
+}
+function renderItems(){
+ const cat=CATS.find(c=>c.id===category),items=ITEMS.filter(i=>i.cat===category),look=currentLook();
+ $('catDescription').textContent=cat.desc;$('ownedCount').textContent=page==='creative'?'All styles available':items.filter(i=>state.owned.includes(i.id)).length+' / '+items.length+' owned';
+ const grid=$('items');grid.innerHTML='';
+ for(const item of items){
+  const unlocked=allowed(item),active=look[category]===item.id,b=document.createElement('button');
+  b.type='button';b.className='item '+(active?'active ':'')+(!unlocked?'locked':'');b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',item.name+(unlocked?'':', unlock for '+fmtPrice(item)));b.title=unlocked?(active?'Remove '+item.name:'Apply '+item.name):'Unlock '+item.name+' for '+fmtPrice(item);
+  const canvas=canvasEl(180);drawThumb(canvas,item,look.client);b.append(canvas);
+  const name=document.createElement('strong');name.textContent=item.name;b.append(name);
+  const sub=document.createElement('small');sub.textContent=active?'Applied':unlocked?'Available':'Unlock · '+fmtPrice(item);b.append(sub);b.onclick=()=>chooseItem(item);grid.append(b);
+ }
+ $('accessoryAdjust').classList.toggle('hidden',category!=='accessory'||!look.accessory);
+ $('size').value=look.scale;$('angle').value=look.angle;$('sizeVal').textContent=look.scale+'%';$('angleVal').textContent=look.angle+'°';
+}
+function renderStudio(){
+ $('studio').classList.remove('hidden');
+ const free=page==='creative';
+ $('studioTag').textContent=free?'Free studio':'Today’s appointment';$('studioTitle').textContent=free?'Design without limits':'The makeover studio';
+ $('studioSubtitle').textContent=free?'Build any look, try every item and save your favourites.':"Create a look that brings your customer's vision to life.";
+ $('appointment').textContent=free?'':('CLIENT '+(state.phase==='result'?state.dayDone:state.dayDone+1)+' OF 3');
+ $('roomLabel').textContent=ROOMS[state.level].name;
+ $('presentBtn').textContent=free?'Save to lookbook':'Present makeover';
+ $('finishHint').textContent=free?'Your design will be saved without changing your career balance.':'Review your look and submit it for the customer’s feedback.';
+ renderBrief();renderTabs();renderItems();drawStage();
+ if(!free&&state.phase==='result')showResult()
+}
+function renderShop(){
+ const tabs=[{id:'all',label:'All designs'},...CATS];
+ $('shopTabs').innerHTML=tabs.map(c=>'<button data-shopcat="'+c.id+'" class="'+(shopCategory===c.id?'active':'')+'">'+c.label+'</button>').join('');
+ $('shopTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{shopCategory=b.dataset.shopcat;renderShop()});
+ const grid=$('shopGrid');grid.innerHTML='';
+ for(const item of ITEMS.filter(i=>shopCategory==='all'||i.cat===shopCategory)){
+  const card=document.createElement('div');card.className='panel shop-card';
+  const cv=canvasEl(220);drawThumb(cv,item);card.append(cv);
+  const owned=state.owned.includes(item.id);
+  card.insertAdjacentHTML('beforeend','<h3>'+item.name+'</h3><p>'+CATS.find(c=>c.id===item.cat).label+' · '+THEMES[item.theme].name+'</p>');
+  const b=document.createElement('button');b.className=owned?'subtle':'primary';b.textContent=owned?'Owned':'Unlock — '+fmtPrice(item);b.disabled=owned||state[item.currency]<item.cost;b.onclick=()=>{if(buyItem(item))renderShop()};card.append(b);
+  if(!owned&&state[item.currency]<item.cost){const p=document.createElement('p');p.textContent='Need '+(item.cost-state[item.currency])+' more '+item.currency;p.style.margin='8px 0 0';card.append(p)}
+  grid.append(card)
  }
 }
-
-document.addEventListener('keydown',e=>{
- const map={
- ArrowUp:'⬆️',
- ArrowDown:'⬇️',
- ArrowLeft:'⬅️',
- ArrowRight:'➡️'
- };
-
- if(map[e.key])dance(map[e.key]);
-});
-
-function sparkles(){
- const symbols=['✨','💖','⭐','🌸'];
-
- for(let i=0;i<12;i++){
-  let s=document.createElement('div');
-
-  s.className='sparkle';
-  s.textContent=symbols[i%symbols.length];
-
-  s.style.left=Math.random()*100+'%';
-  s.style.top=Math.random()*100+'%';
-
-  s.style.fontSize=
-  (12+Math.random()*14)+'px';
-
-  stage.appendChild(s);
- }
+function renderUpgrades(){
+ const grid=$('upgradeGrid');grid.innerHTML='';
+ ROOMS.forEach((r,i)=>{
+  const card=document.createElement('div');card.className='panel upgrade-card';
+  const cv=canvasEl(460,230),c=cv.getContext('2d');c.save();c.scale(1,230/560);drawBackground(c,THEMES[r.palette],i);c.restore();cv.className='room-preview';card.append(cv);
+  card.insertAdjacentHTML('beforeend','<h3>'+r.name+'</h3><p>'+r.desc+'</p>');
+  const button=document.createElement('button');button.className=i<=state.level?'subtle':'primary';
+  if(i<=state.level){button.textContent=i===state.level?'Current salon':'Unlocked';button.disabled=true}
+  else{button.textContent='Upgrade — '+r.cost+' coins';button.disabled=i!==state.level+1||state.coins<r.cost||state.rep<r.rep;card.insertAdjacentHTML('beforeend','<p>Requires '+r.rep+' reputation'+(i>state.level+1?' and the previous salon':'')+'.</p>');button.onclick=()=>{if(i!==state.level+1||state.coins<r.cost||state.rep<r.rep)return;state.coins-=r.cost;state.level=i;commit();renderUpgrades();notify(r.name+' is now open. Your next customer brings a larger request!')}}
+  card.append(button);grid.append(card);
+ })
 }
-
-sparkles();
-update();
-setGirl(0);
-
+function storeLook(look,caption,rating=null){state.album.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2),look:clone(look),room:state.level,caption,rating,day:state.day});state.album=state.album.slice(0,40)}
+function downloadLook(entry){const c=canvasEl(920,1120);drawLook(c,entry.look,entry.room);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='salon-look-'+entry.id+'.png';a.click()}
+function renderAlbum(){
+ const grid=$('albumGrid');grid.innerHTML='';
+ if(!state.album.length){grid.innerHTML='<div class="panel empty" style="grid-column:1/-1">Your lookbook is waiting for its first creation.<br>Finish a customer makeover or save a free-studio design.</div>';return}
+ state.album.forEach(e=>{
+  const card=document.createElement('div');card.className='panel album-card';
+  const c=canvasEl(320,390);drawLook(c,e.look,e.room);card.append(c);
+  const h=document.createElement('h3');h.textContent=CLIENTS[e.look.client].name;card.append(h);
+  const p=document.createElement('p');p.textContent=e.caption+(e.rating!==null?' · '+e.rating+'% match':'')+' · Day '+e.day;card.append(p);
+  const b=document.createElement('button');b.className='subtle';b.textContent='Download portrait';b.onclick=()=>downloadLook(e);card.append(b);
+  const del=document.createElement('button');del.className='reset';del.style.margin='4px 0 0';del.textContent='Remove';del.onclick=()=>{if(confirm('Remove this portrait from your lookbook?')){state.album=state.album.filter(x=>x.id!==e.id);commit();renderAlbum()}};card.append(del);grid.append(card)
+ })
+}
+function navigate(p){
+ if(state.phase==='result'&&page==='career'&&!$('modal').classList.contains('hidden'))return;
+ page=p;before=false;category='hair';if(p==='career'&&state.phase==='waiting'){newCustomer();commit()}document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['studio','shop','upgrades','album'].forEach(id=>$(id).classList.add('hidden'));
+ if(p==='career'||p==='creative')renderStudio();
+ else{$(p).classList.remove('hidden');if(p==='shop')renderShop();if(p==='upgrades')renderUpgrades();if(p==='album')renderAlbum()}
+}
+function openModal(){ $('modal').classList.remove('hidden');document.body.style.overflow='hidden';drawLook($('modalCanvas'),currentLook());setTimeout(()=>$('modalContent').querySelector('button')?.focus(),0) }
+function closeModal(){$('modal').classList.add('hidden');document.body.style.overflow=''}
+function present(){
+ before=false;drawStage();
+ if(page==='creative'){storeLook(creativeLook,'Free studio');commit();notify('Design saved to your lookbook.');return}
+ if(state.phase!=='styling')return;
+ const count=matched().length,total=state.client.req.length;
+ $('modalContent').innerHTML='<div class="tag">Final presentation</div><h2>Ready for your customer?</h2><p>Review your makeover. Your payment is based on the specific items requested by your client.</p><div class="score-large">'+count+' / '+total+'</div><p>Requests fulfilled</p><div class="result-list">'+state.client.req.map(id=>'<p>'+(state.look[byId[id].cat]===id?'✓ Matched: ':'— Still requested: ')+byId[id].name+'</p>').join('')+'</div><button class="primary" id="submitLook">Complete appointment</button><button class="subtle" id="keepStyling">Keep styling</button>';
+ openModal();$('submitLook').onclick=submitLook;$('keepStyling').onclick=closeModal
+}
+function submitLook(){
+ if(page!=='career'||state.phase!=='styling')return;
+ const count=matched().length,total=state.client.req.length,percent=Math.round(100*count/total);
+ const perfect=count===total;
+ const pay=Math.round(25+(95+(state.client.level??state.level)*35)*(count/total));
+ const gems=perfect?1:0,rep=perfect?2:percent>=60?1:0;
+ state.coins+=pay;state.gems+=gems;state.rep+=rep;state.served++;state.dayDone++;state.dayCoins+=pay;state.dayScores.push(percent);
+ let dayBonus=0,dayGem=0;
+ if(state.dayDone===3&&state.dayScores.reduce((a,b)=>a+b,0)/3>=80){dayBonus=50+state.level*20;dayGem=1;state.coins+=dayBonus;state.gems+=dayGem;state.dayCoins+=dayBonus}
+ const client=CLIENTS[state.client.index];
+ state.lastResult={percent,count,total,pay,gems,rep,dayBonus,dayGem,missed:state.client.req.filter(id=>state.look[byId[id].cat]!==id),client:client.name};
+ storeLook(state.look,client.occasion,percent);
+ state.phase='result';commit();showResult()
+}
+function showResult(){
+ const r=state.lastResult;if(!r){state.phase='styling';return}
+ const end=state.dayDone===3,perfect=r.percent===100;
+ $('modalContent').innerHTML='<div class="tag">'+(end?'Day '+state.day+' complete':'Appointment complete')+'</div><h2>'+(perfect?'A beautiful match!':r.percent>=60?'Lovely work.':'A chance to improve.')+'</h2><div class="score-large">'+r.percent+'%</div><p>Customer request match · '+r.count+' of '+r.total+' items</p><div class="reward-grid"><div><b>+'+(r.pay+r.dayBonus)+'</b><small>Coins</small></div><div><b>+'+(r.gems+r.dayGem)+'</b><small>Gems</small></div><div><b>+'+r.rep+'</b><small>Reputation</small></div></div><p>'+(perfect?'“This is exactly the look I imagined. Thank you!”':r.percent>=60?'“I love parts of the makeover, but a few requested styles were missing.”':'“Thank you for trying. Next time, please follow more of my requested designs.”')+'</p>'+(r.missed.length?'<p>Next time: '+r.missed.map(id=>byId[id].name).join(', ')+'.</p>':'')+(end?'<p><strong>Day total:</strong> '+state.dayCoins+' coins · Average match '+Math.round(state.dayScores.reduce((a,b)=>a+b,0)/3)+'%'+(r.dayBonus?' · Great service bonus included.':'')+'</p>':'')+'<button class="primary" id="nextClient">'+(end?'Start day '+(state.day+1):'Welcome next customer')+'</button><button class="subtle" id="resultShop">Visit boutique before continuing</button>';
+ openModal();$('nextClient').onclick=()=>advance(false);$('resultShop').onclick=()=>advance(true)
+}
+function advance(shop){
+ if(state.phase!=='result')return;
+ if(state.dayDone===3){state.day++;state.dayDone=0;state.dayCoins=0;state.dayScores=[]}
+ if(shop){state.phase='waiting';state.lastResult=null}else newCustomer();commit();closeModal();navigate(shop?'shop':'career')
+}
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+$('presentBtn').onclick=present;
+$('beforeBtn').onclick=()=>{before=!before;drawStage()};
+$('resetLook').onclick=()=>{if(page==='career'&&state.phase!=='styling')return;const fresh=freshLook(currentLook().client);if(page==='creative')creativeLook=fresh;else{state.look=fresh;save()}before=false;renderBrief();renderItems();drawStage()};
+function alterAccessory(){const l=currentLook();l.scale=+$('size').value;l.angle=+$('angle').value;$('sizeVal').textContent=l.scale+'%';$('angleVal').textContent=l.angle+'°';before=false;drawStage();if(page==='career')save()}
+$('size').oninput=alterAccessory;$('angle').oninput=alterAccessory;
+$('resetAccessory').onclick=()=>{const l=currentLook();l.ax=null;l.ay=null;l.scale=100;l.angle=0;before=false;drawStage();renderItems();if(page==='career')save()};
+function coords(e){const r=$('stage').getBoundingClientRect();const W=r.width,H=r.height;const scale=Math.min(W/460,H/560);return {x:(e.clientX-r.left-(W-460*scale)/2)/scale,y:(e.clientY-r.top-(H-560*scale)/2)/scale}}
+$('stage').onpointerdown=e=>{const l=currentLook();if(!l.accessory||before||category!=='accessory'||(page==='career'&&state.phase!=='styling'))return;const p=coords(e),a=defaultAccessory(l.accessory);if(Math.hypot(p.x-(l.ax??a.x),p.y-(l.ay??a.y))>68*l.scale/100)return;dragging=true;$('stage').setPointerCapture(e.pointerId);$('stage').classList.add('dragging');e.preventDefault()};
+$('stage').onpointermove=e=>{if(!dragging)return;const l=currentLook(),p=coords(e);l.ax=clamp(p.x,122,338);l.ay=clamp(p.y,56,495);drawStage()};
+function stopDrag(){if(!dragging)return;dragging=false;$('stage').classList.remove('dragging');if(page==='career')save()}
+$('stage').onpointerup=stopDrag;$('stage').onpointercancel=stopDrag;$('stage').onlostpointercapture=stopDrag;
+$('resetGame').onclick=()=>{if(confirm('Reset all salon progress, purchases and saved portraits? This cannot be undone.')){state=starter();newCustomer();creativeLook=freshLook(1);closeModal();commit();navigate('career');notify('A fresh salon career has started.')}};
+if(state.phase==='waiting')newCustomer();save();updateStats();renderStudio();
 </script>
 </body>
 </html>
